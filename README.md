@@ -2,7 +2,7 @@
 
 - Android: https://play.google.com/store/apps/details?id=com.doyban.galacticshooter
 - Browser (itch.io): https://doyban.itch.io/galacticshooter
-- iOS: https://apps.apple.com/app/galacticshooter/id123456789TODO
+- iOS: https://apps.apple.com/us/app/galacticshooter/id6756574656
 
 Players take on waves of alien enemies, each with unique abilities, aiming to achieve the highest score possible. With dynamic graphics and fast-paced gameplay, GalacticShooter offers an exhilarating experience for all fans of the shooter genre.
 
