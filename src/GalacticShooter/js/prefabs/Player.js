@@ -28,6 +28,10 @@ export default class Player extends Entity {
       'timerShootTick',
       this.getData('shooting_delay') - 1
     );
+
+    if (this.body) {
+      this.body.setCollideWorldBounds(true);
+    }
   }
 
   /**
@@ -40,10 +44,12 @@ export default class Player extends Entity {
 
     // Check if player is dead.
     if (isDead) {
-      // Player is dead, perform explosion and do game over.
-      this.performExplosion(false, false); // Final explode which will destroy the player on animation complete.
-      this.gameOver(); // Game over, because the player is dead.
-      this.showAdMobAds(); // Show ads.
+      if (this.body) {
+        this.body.enable = false;
+      }
+      this.setData('is_shooting', false);
+      this.performExplosion(false, false);
+      this.gameOver();
     } else {
       // Player is not dead, perform explosion whenever player got hit.
       this.performExplosion(false, true);
@@ -91,28 +97,40 @@ export default class Player extends Entity {
    * @function showAdMobAds
    * @returns {void}
    */
-  showAdMobAds() {
-    const interstitial = new admob.InterstitialAd({
-      adUnitId: "ca-app-pub-4865595196880143/2111764922",
-    });
-    interstitial.on("dismiss", () => {
-      // Once a interstitial ad is shown, it cannot be shown again.
-      // Starts loading the next interstitial ad as soon as it is dismissed.
-      interstitial.load();
-    });
-    return interstitial
-      .load()
-      .then(() => interstitial.show());
-  }
-
   /**
    * @description After 2 seconds move the player game over scene.
    * @function gameOver
    * @returns {void}
    */
   gameOver() {
-    this.scene.sounds.die.play(); // Play sound.
-    this.scene.sounds.background.stop(); // Stop background sound.
+    if (typeof this.scene.onPlayerDeath === 'function') {
+      this.scene.onPlayerDeath();
+    }
+
+    const sounds = this.scene.sounds;
+    try {
+      if (sounds && sounds.die) {
+        sounds.die.play();
+      }
+    } catch (soundError) {
+      // iOS WebView may reject audio during scene tear-down.
+    }
+    try {
+      if (sounds && sounds.background) {
+        sounds.background.stop();
+      }
+    } catch (soundError) {
+      // ignore
+    }
+
+    let finalScore = 0;
+    if (this.scene.gui && typeof this.scene.gui.flushFinalScore === 'function') {
+      finalScore = this.scene.gui.flushFinalScore();
+    } else if (this.scene.gui) {
+      finalScore = this.scene.gui.getScore();
+    }
+    localStorage.score = String(finalScore);
+    this.scene.registry.set('finalScore', finalScore);
 
     // Delayed animation, which redirects the user to the game over scene.
     this.scene.time.addEvent({
@@ -135,12 +153,6 @@ export default class Player extends Entity {
    * @returns {void}
    */
   update() {
-    this.body.setVelocity(0, 0); // Every game update player's velocity set to 0. It happens when no one of keys are pressed.
-
-    // Ensure that player can't move outside screen.
-    this.x = Phaser.Math.Clamp(this.x, 0, this.scene.game.config.width);
-    this.y = Phaser.Math.Clamp(this.y, 0, this.scene.game.config.height);
-
     // Set up shooting for a player.
     if (this.getData('is_shooting')) {
       if (this.getData('timerShootTick') < this.getData('shooting_delay')) {
@@ -155,7 +167,17 @@ export default class Player extends Entity {
         let laser = new LaserPlayer(this.scene, this.x, this.y);
         this.scene.player_lasers.add(laser);
 
-        this.scene.sounds.laser.play(); // Play sound.
+        const laserSound = this.scene.sounds.laser;
+        if (laserSound) {
+          try {
+            if (laserSound.isPlaying) {
+              laserSound.stop();
+            }
+            laserSound.play();
+          } catch (soundError) {
+            // iOS WebView may block rapid audio replays.
+          }
+        }
         this.setData('timerShootTick', 0); // Reset timer shoot tick to 0.
       }
     }
@@ -169,10 +191,15 @@ export default class Player extends Entity {
    */
   setReviveState(flag = false) {
     if (flag) {
-      this.setData('is_shooting', false); // Mark the object as not shooting.
-      this.alpha = 0.5; // Player in a revive state, make it 50% visible.
+      this.setData('is_shooting', false);
+      this.alpha = 0.5;
     } else {
-      this.alpha = 1; // Player in a normal state, show it 100% (normal).
+      this.alpha = 1;
+      this.setData('hit_flash', false);
+      if (this.body) {
+        this.body.enable = true;
+        this.body.setVelocity(0, 0);
+      }
     }
   }
 }

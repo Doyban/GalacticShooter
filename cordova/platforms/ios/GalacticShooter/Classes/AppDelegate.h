@@ -17,17 +17,12 @@
  under the License.
  */
 
-//
-//  AppDelegate.h
-//  GalacticShooter
-//
-//  Created by ___FULLUSERNAME___ on ___DATE___.
-//  Copyright ___ORGANIZATIONNAME___ ___YEAR___. All rights reserved.
-//
-
 #import <Cordova/CDVViewController.h>
 #import <Cordova/CDVAppDelegate.h>
 
 @interface AppDelegate : CDVAppDelegate {}
+
+/** Stored for SceneDelegate to replay after Cordova plugins have initialized. */
+@property (nonatomic, copy, nullable) NSDictionary *cordovaLaunchOptions;
 
 @end

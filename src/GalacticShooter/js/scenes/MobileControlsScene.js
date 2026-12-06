@@ -22,17 +22,13 @@ export class MobileControlsScene extends Phaser.Scene {
   }
 
   /**
-   * @description Method called before scene is created, preload all necessary assets for the game.
+   * @description Assets are preloaded in MainMenuScene.
    * @function preload
    * @override `Phaser.Scene#preload`
    * @returns {void}
    */
   preload() {
-    let path = './plugins/rexvirtualjoystickplugin.min.js'; // Path to joystick plugin.
-
-    // Load joystick plugin.
-    this.load.plugin('rexvirtualjoystickplugin', path, true);
-    this.load.atlas('joystick', 'assets/images/generic-joystick.png', 'assets/json/generic-joystick.json');
+    // Joystick plugin and atlas load on the main menu (runs before play).
   }
 
   /**
@@ -42,47 +38,51 @@ export class MobileControlsScene extends Phaser.Scene {
    * @returns {void}
    */
   create() {
-    let main_scene = this.scene.get('MainScene'); // Get main scene.
+    const main_scene = this.scene.get('MainScene');
+    if (!main_scene || !main_scene.player) {
+      console.warn('MobileControls: MainScene not ready');
+      return;
+    }
 
-    // Create player and fire button.
     this.player = main_scene.player;
     this.button_fire = this.createFireButtton();
 
-    // Define properties of joystick.
-    this.joystick = this.plugins.get('rexvirtualjoystickplugin').add(this, {
-        x: 50,
-        y: this.game.config.height - 100,
-        radius: 60,
-        base: this.add.sprite(0, 0, 'joystick', 'base'),
-        thumb: this.add.sprite(0, 0, 'joystick', 'stick'),
-        dir: 2,
-      })
-      .on('update', this.dumpJoystickState, this); // Keep updated joystick moves.
+    const plugin = this.plugins.get('rexvirtualjoystickplugin');
+    if (!plugin) {
+      console.warn('MobileControls: joystick plugin missing');
+      return;
+    }
 
-    // Once pointer is up set which direction has been choosen by the player and set up appropriate direction flag.
+    try {
+      this.joystick = plugin.add(this, {
+          x: 50,
+          y: this.game.config.height - 100,
+          radius: 60,
+          base: this.add.sprite(0, 0, 'joystick', 'base'),
+          thumb: this.add.sprite(0, 0, 'joystick', 'stick'),
+          dir: 2,
+        })
+        .on('update', this.dumpJoystickState, this);
+    } catch (joystickError) {
+      console.warn('MobileControls: joystick init failed', joystickError);
+    }
+
     this.input.on('pointerup', () => {
-      this.setDirectionFlag();
+      this.clearMovement();
     });
+    this.input.on('pointerupoutside', () => {
+      this.clearMovement();
+    });
+  }
 
-    // Once player clicks shooting bullet handle the event to show appropriate bullet and set appropriate flag.
-    this.input.on('gameobjectdown', (pointer, gameobject) => {
-      // Pointers ID 1 and 2 are for mobile controls, i.e. direction change and shooting.
-      if (pointer.id === 2 || pointer.id === 1) {
-        if (gameobject.name === "fire") {
-          this.fireTheBullet(true); // Player clicked the shooting button, handle this.
-        }
-      }
-    });
-
-    // Once player unclicked shooting bullet handle the event to show appropriate bullet and set appropriate flag.
-    this.input.on('gameobjectout', (pointer, gameobject) => {
-      // Pointers ID 1 and 2 are for mobile controls, i.e. direction change and shooting.
-      if (pointer.id === 2 || pointer.id === 1) {
-        if (gameobject.name === "fire") {
-          this.fireTheBullet(); // Player unclicked the shooting button, handle this.
-        }
-      }
-    });
+  clearMovement() {
+    this.is_left = false;
+    this.is_right = false;
+    this.is_up = false;
+    this.is_down = false;
+    if (this.joystick && typeof this.joystick.reset === 'function') {
+      this.joystick.reset();
+    }
   }
 
   /**
@@ -91,14 +91,15 @@ export class MobileControlsScene extends Phaser.Scene {
    * @returns {void}
    */
   dumpJoystickState() {
-    let cursorKeys = this.joystick.createCursorKeys(); // Create joystick cursor keys.
-
-    // Set appropriate direction depending by pressed key by the player.
-    for (let name in cursorKeys) {
-      if (cursorKeys[name].isDown) {
-        this.setDirectionFlag(name);
-      }
+    if (!this.joystick) {
+      return;
     }
+    const cursorKeys = this.joystick.createCursorKeys();
+
+    this.is_left = !!cursorKeys.left && cursorKeys.left.isDown;
+    this.is_right = !!cursorKeys.right && cursorKeys.right.isDown;
+    this.is_up = !!cursorKeys.up && cursorKeys.up.isDown;
+    this.is_down = !!cursorKeys.down && cursorKeys.down.isDown;
   }
 
   /**
@@ -123,7 +124,17 @@ export class MobileControlsScene extends Phaser.Scene {
    * @returns {void}
    */
   update() {
-    // Move player to appropriate direction depending by pressed key by the player.
+    if (
+      !this.player ||
+      this.player.getData('is_dead') ||
+      this.player.getData('hit_flash') ||
+      !this.player.body
+    ) {
+      return;
+    }
+
+    this.player.body.setVelocity(0, 0);
+
     if (this.is_left) {
       this.player.moveLeft();
     }
@@ -144,17 +155,19 @@ export class MobileControlsScene extends Phaser.Scene {
    * @returns {Object} button_fire - fire button object.
    */
   createFireButtton() {
-    let button_fire = this.add.sprite(this.game.config.width - 50, this.game.config.height - 100, 'joystick', 'button1-up'); // Load fire button.
+    let button_fire = this.add.sprite(this.game.config.width - 50, this.game.config.height - 100, 'joystick', 'button1-up');
 
-    // Set up fire button properties.
     button_fire.setScale(1.4);
-    button_fire.setInteractive({
-      draggable: true
-    });
+    button_fire.setInteractive();
     button_fire.setOrigin(0.5);
     button_fire.name = "fire";
+    button_fire.setDepth(20);
 
-    return button_fire; // Return fire button object.
+    button_fire.on('pointerdown', () => this.fireTheBullet(true));
+    button_fire.on('pointerup', () => this.fireTheBullet(false));
+    button_fire.on('pointerout', () => this.fireTheBullet(false));
+
+    return button_fire;
   }
 
   /**
@@ -164,19 +177,19 @@ export class MobileControlsScene extends Phaser.Scene {
    * @returns {void}
    */
   fireTheBullet(flag = false) {
-    if (!flag) {
-      // Player didn't click to fire the shooting bullet.
-      this.button_fire.setFrame('button1-up'); // Show the bullet as normal (not firing).
+    if (!this.player || !this.button_fire) {
+      return;
+    }
 
-      // Set up player's shooting delay.
+    if (!flag) {
+      this.button_fire.setFrame('button1-up');
       this.player.setData(
         'timerShootTick',
         this.player.getData('shooting_delay') - 1
       );
     } else {
-      // Player clicked to fire the shooting bullet.
-      this.button_fire.setFrame('button1-down'); // Show the bullet as firing.
+      this.button_fire.setFrame('button1-down');
     }
-    this.player.setData('is_shooting', flag); // Mark the object as shooting depending by appropriate flag.
+    this.player.setData('is_shooting', flag);
   }
 }

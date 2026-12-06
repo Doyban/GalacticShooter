@@ -82,7 +82,8 @@ export default class GUI {
    * @function setScore
    */
   setScore(value) {
-    this.score_buffer += parseInt(value) * parseInt(localStorage.scoreRate);
+    const rate = parseInt(localStorage.scoreRate, 10) || 1;
+    this.score_buffer += parseInt(value, 10) * rate;
   }
 
   /**
@@ -91,6 +92,20 @@ export default class GUI {
    * @returns {Number} this.score - score of the game.
    */
   getScore() {
+    return this.score;
+  }
+
+  /**
+   * Apply any buffered score immediately (e.g. on game over before sharing).
+   */
+  flushFinalScore() {
+    const rate = parseInt(localStorage.scoreRate, 10) || 1;
+    while (this.score_buffer > 0) {
+      this.score_buffer--;
+      this.score += rate;
+    }
+    localStorage.score = this.score;
+    this.score_text.text = 'Score: ' + this.score;
     return this.score;
   }
 
@@ -104,7 +119,8 @@ export default class GUI {
     // Score counter effect.
     if (this.score_buffer !== 0) {
       this.score_buffer--;
-      this.score += 1 * parseInt(localStorage.scoreRate);
+      const rate = parseInt(localStorage.scoreRate, 10) || 1;
+      this.score += rate;
       localStorage.score = this.score; // Set score to possibly share it in game over popup.
       this.score_text.text = 'Score: ' + this.score;
     }

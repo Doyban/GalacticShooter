@@ -35,27 +35,39 @@ export default class EnemyUfo extends Entity {
    * @returns {void}
    */
   update() {
-    // Chase the player if the distance between enemy, and player is less than 600 pixels.
-    if (!this.getData('is_dead') && this.scene.player && !this.scene.is_reviving) {
-      if (Phaser.Math.Distance.Between(this.x, this.y, this.scene.player.x, this.scene.player.y) < 600) {
-        this.state = this.states.CHASE;
-      }
+    if (this.getData('is_dead') || !this.scene.player || !this.body) {
+      return;
+    }
 
-      // Case for a state when the enemy is chasing the player.
+    const player = this.scene.player;
+    const playerBusy =
+      this.scene.is_reviving || player.getData('hit_flash');
+
+    if (playerBusy) {
       if (this.state === this.states.CHASE) {
-        // Calculate mathemtical properties, and set up appropriate velocity for the chasing enemy.
-        let dx = this.scene.player.x - this.x;
-        let dy = this.scene.player.y - this.y;
-        let angle = Math.atan2(dy, dx);
-        let speed = 200;
-        this.body.setVelocity(Math.cos(angle) * speed, Math.sin(angle) * speed);
+        this.body.setVelocity(0, Math.max(this.body.velocity.y, 40));
+      }
+      return;
+    }
 
-        // Rotate the chasing enemy.
-        if (this.x < this.scene.player.x) {
-          this.angle -= 8;
-        } else {
-          this.angle += 22;
-        }
+    // Chase the player if the distance between enemy, and player is less than 600 pixels.
+    if (Phaser.Math.Distance.Between(this.x, this.y, player.x, player.y) < 600) {
+      this.state = this.states.CHASE;
+    }
+
+    // Case for a state when the enemy is chasing the player.
+    if (this.state === this.states.CHASE) {
+      const dx = player.x - this.x;
+      const dy = player.y - this.y;
+      const angle = Math.atan2(dy, dx);
+      const speed = 200;
+      this.body.setVelocity(Math.cos(angle) * speed, Math.sin(angle) * speed);
+
+      // Rotate the chasing enemy.
+      if (this.x < player.x) {
+        this.angle -= 8;
+      } else {
+        this.angle += 22;
       }
     }
   }

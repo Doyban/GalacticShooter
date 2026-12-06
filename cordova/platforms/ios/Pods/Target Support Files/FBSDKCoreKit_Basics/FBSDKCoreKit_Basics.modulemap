@@ -1,4 +1,4 @@
-module FBSDKCoreKit_Basics {
+framework module FBSDKCoreKit_Basics {
   umbrella header "FBSDKCoreKit_Basics-umbrella.h"
 
   export *

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>GalacticShooter Shop – IAP review</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1206px;
+      height: 2622px;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: Georgia, "Goudy Bookletter 1911", Times, serif;
+    }
+    #game {
+      position: relative;
+      width: 360px;
+      height: 640px;
+      transform: scale(3.35);
+      transform-origin: center center;
+      overflow: hidden;
+      background: #000;
+    }
+    .bg {
+      position: absolute;
+      inset: 0;
+      background: url("../../src/GalacticShooter/assets/images/background1.png") center top / cover no-repeat;
+      opacity: 0.95;
+    }
+    .bg2 {
+      position: absolute;
+      inset: 0;
+      background: url("../../src/GalacticShooter/assets/images/background2.png") center 30% / cover no-repeat;
+      opacity: 0.4;
+    }
+    .shop-btn {
+      position: absolute;
+      width: 49px;
+      height: 49px;
+      background: url("../../src/GalacticShooter/assets/spritesheets/blueSheet.png") -239px -194px no-repeat;
+      background-size: 512px 256px;
+    }
+    .close-btn {
+      position: absolute;
+      width: 49px;
+      height: 49px;
+      left: 297px;
+      top: 17px;
+      background: url("../../src/GalacticShooter/assets/spritesheets/blueSheet.png") -239px -194px no-repeat;
+      background-size: 512px 256px;
+    }
+    .close-icon {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      left: 296px;
+      top: 16px;
+      background: url("../../src/GalacticShooter/assets/spritesheets/sheet_black1x.png") -400px -400px no-repeat;
+      background-size: 512px 512px;
+      pointer-events: none;
+    }
+    .label {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: #e8f4f8;
+      text-shadow: 0 0 2px #627577, 1px 1px 0 #627577, -1px -1px 0 #627577;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .score-title { font-size: 11px; }
+    .score-x { font-size: 13px; }
+    .score-num { font-size: 13px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div id="game">
+    <div class="bg"></div>
+    <div class="bg2"></div>
+    <div class="close-btn"></div>
+    <div class="close-icon"></div>
+    <!-- Shop grid: center 180,320 — offsets ±35, ±40 -->
+    <Button-mock data-x="145" data-y="280" data-m="2"></Button-mock>
+    <Button-mock data-x="215" data-y="280" data-m="3"></Button-mock>
+    <Button-mock data-x="145" data-y="360" data-m="4"></Button-mock>
+    <Button-mock data-x="215" data-y="360" data-m="6"></Button-mock>
+  </div>
+  <script>
+    document.querySelectorAll("Button-mock").forEach((el) => {
+      const x = +el.dataset.x;
+      const y = +el.dataset.y;
+      const m = el.dataset.m;
+      const wrap = document.createElement("div");
+      wrap.style.cssText = `position:absolute;left:${x - 24}px;top:${y - 24}px;width:49px;height:49px`;
+      const btn = document.createElement("div");
+      btn.className = "shop-btn";
+      btn.style.position = "relative";
+      wrap.appendChild(btn);
+      const t1 = document.createElement("div");
+      t1.className = "label score-title";
+      t1.style.left = x + "px";
+      t1.style.top = y - 15 + "px";
+      t1.textContent = "Score";
+      const tx = document.createElement("div");
+      tx.className = "label score-x";
+      tx.style.left = x - 10 + "px";
+      tx.style.top = y + 8 + "px";
+      tx.textContent = "x";
+      const tn = document.createElement("div");
+      tn.className = "label score-num";
+      tn.style.left = x + 10 + "px";
+      tn.style.top = y + 8 + "px";
+      tn.textContent = m;
+      const game = document.getElementById("game");
+      game.appendChild(wrap);
+      game.appendChild(t1);
+      game.appendChild(tx);
+      game.appendChild(tn);
+    });
+  </script>
+</body>
+</html>

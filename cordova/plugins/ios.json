@@ -28,8 +28,8 @@
       "PACKAGE_NAME": "com.doyban.galacticshooter"
     },
     "cordova-plugin-x-socialsharing": {
-      "PHOTO_LIBRARY_ADD_USAGE_DESCRIPTION": "This app requires photo library access to function properly.",
-      "PHOTO_LIBRARY_USAGE_DESCRIPTION": "This app requires photo library access to function properly.",
+      "PHOTO_LIBRARY_ADD_USAGE_DESCRIPTION": "GalacticShooter needs permission to save images so you can keep a shareable score card or game logo in your Photos when you use Share.",
+      "PHOTO_LIBRARY_USAGE_DESCRIPTION": "GalacticShooter needs photo library access when you tap Share, so you can attach a score image or the game logo when sending to friends via Messages, Mail, or other apps.",
       "PACKAGE_NAME": "com.doyban.galacticshooter"
     },
     "cordova-plugin-buildinfo": {
@@ -44,16 +44,19 @@
     "cordova-universal-links-plugin": {
       "PACKAGE_NAME": "com.doyban.galacticshooter"
     },
-    "admob-plus-cordova": {
-      "APP_ID_IOS": "ca-app-pub-4865595196880143~3817914054",
-      "USAGE": "This identifier will be used to deliver personalized ads to you.",
-      "DISABLESDKCRASHREPORTING": "false",
-      "PACKAGE_NAME": "com.doyban.galacticshooter"
-    },
     "cordova-plugin-safariviewcontroller": {
       "PACKAGE_NAME": "com.doyban.galacticshooter"
     },
     "cordova-plugin-androidx": {
+      "PACKAGE_NAME": "com.doyban.galacticshooter"
+    },
+    "@ahovakimyan/cordova-plugin-wkwebviewxhrfix": {
+      "PACKAGE_NAME": "com.doyban.galacticshooter"
+    },
+    "admob-plus-cordova": {
+      "APP_ID_IOS": "ca-app-pub-4865595196880143~8878669044",
+      "USAGE": "This identifier will be used to deliver personalized ads to you.",
+      "DISABLESDKCRASHREPORTING": "false",
       "PACKAGE_NAME": "com.doyban.galacticshooter"
     }
   },

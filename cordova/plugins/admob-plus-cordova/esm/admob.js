@@ -1,24 +1,21 @@
-import * as cordova from "cordova";
-import channel from "cordova/channel";
-import exec from "cordova/exec";
-import { MobileAd } from "./ads/base";
-import { CordovaService } from "./common";
-import { AdMob } from "./index";
+import * as cordova from 'cordova';
+import channel from 'cordova/channel';
+import exec from 'cordova/exec';
+import { AdMob } from '.';
+import { MobileAd, NativeActions } from './shared';
 var admob = new AdMob();
-// biome-ignore lint/suspicious/noExplicitAny: ignore
 function onMessageFromNative(event) {
     var data = event.data;
-    if (data === null || data === void 0 ? void 0 : data.adId) {
+    if (data && data.adId) {
         data.ad = MobileAd.getAdById(data.adId);
     }
     cordova.fireDocumentEvent(event.type, data);
 }
-var feature = "onAdMobPlusReady";
+var feature = 'onAdMobPlusReady';
 channel.createSticky(feature);
 channel.waitForInitialization(feature);
 channel.onCordovaReady.subscribe(function () {
-    var action = "ready";
-    exec(onMessageFromNative, console.error, CordovaService, action, []);
+    exec(onMessageFromNative, console.error, 'AdMob', NativeActions.ready, []);
     channel.initializationComplete(feature);
 });
 export default admob;

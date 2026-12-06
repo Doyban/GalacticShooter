@@ -8,9 +8,30 @@ import {
   MobileControlsScene
 } from './scenes/MobileControlsScene';
 import { ShopScene } from './scenes/ShopScene';
+import {
+  isCordovaTouchDevice,
+  wireCordovaInputFix,
+  hideCordovaSplash
+} from './cordovaInput';
 
-export let scalePercX = window.innerWidth / 360 * 0.9;
-export let scalePercY = window.innerHeight / 640 * 0.9;
+const DESIGN_WIDTH = 360;
+const DESIGN_HEIGHT = 640;
+
+export function updateScaleFactorsFromGame(game) {
+  if (!game || !game.scale) {
+    return;
+  }
+  const uniform = Math.min(
+    game.scale.displaySize.width / DESIGN_WIDTH,
+    game.scale.displaySize.height / DESIGN_HEIGHT
+  );
+  scalePercX = uniform;
+  scalePercY = uniform;
+}
+
+export let scalePercX = 1;
+export let scalePercY = 1;
+
 /**
  * @class Game
  * @description Define core game settings.
@@ -21,10 +42,19 @@ export default class Game extends Phaser.Game {
    * @constructor
    */
   constructor() {
+    const cordovaTouch = isCordovaTouchDevice();
+
     let config = {
       type: Phaser.AUTO,
-      width: window.innerWidth,
-      height: window.innerHeight,
+      parent: 'content',
+      width: DESIGN_WIDTH,
+      height: DESIGN_HEIGHT,
+      scale: {
+        mode: Phaser.Scale.FIT,
+        autoCenter: Phaser.Scale.Center.CENTER_BOTH,
+        width: DESIGN_WIDTH,
+        height: DESIGN_HEIGHT,
+      },
       physics: {
         default: 'arcade',
         arcade: {
@@ -32,10 +62,9 @@ export default class Game extends Phaser.Game {
             x: 0,
             y: 0
           },
-          debug: false // To view zones change to 'true'.
+          debug: false
         }
       },
-      // Add phaser scenes (order is important).
       scene: [
         MainMenuScene,
         MainScene,
@@ -46,22 +75,37 @@ export default class Game extends Phaser.Game {
       input: {
         activePointers: 6,
       },
-      // Improve graphics.
       pixelArt: true,
       roundPixels: true
     };
-    super(config); // Add configuration to the game.
+    super(config);
 
-    // Change the game size if it is desktop.
-    if (this.device.os.desktop) {
-      this.config.width = 360;
-      this.config.height = 640;
-      scalePercX = this.device.os.desktop ? 1 : scalePercX;
-      scalePercY = this.device.os.desktop ? 1 : scalePercY;
+    if (cordovaTouch) {
+      wireCordovaInputFix(this);
     }
 
-    // Your web app's Firebase configuration
-    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    if (!cordovaTouch && this.input && this.input.mouse) {
+      this.input.mouse.disableGlobalCapture();
+    }
+
+    updateScaleFactorsFromGame(this);
+
+    const refreshLayout = () => {
+      updateScaleFactorsFromGame(this);
+      this.scale.refresh();
+    };
+
+    this.scale.on('resize', refreshLayout);
+    window.addEventListener('resize', refreshLayout);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', refreshLayout);
+    }
+
+    if (this.device.os.desktop && !cordovaTouch) {
+      scalePercX = 1;
+      scalePercY = 1;
+    }
+
     const firebaseConfig = {
       apiKey: "AIzaSyCuQhXYyOTGi6vDYEf8aNiFC5Dkx00fsWg",
       authDomain: "galacticshooter-fc6d2.firebaseapp.com",
@@ -72,10 +116,60 @@ export default class Game extends Phaser.Game {
       measurementId: "G-0ECF5PFTHP"
     };
 
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
-    getAnalytics(app);
+    try {
+      const app = initializeApp(firebaseConfig);
+      if (!cordovaTouch) {
+        getAnalytics(app);
+      }
+    } catch (firebaseError) {
+      console.warn('Firebase init skipped:', firebaseError);
+    }
   }
 }
 
-window.game = new Game(); // Start the game.
+let gameBootStarted = false;
+
+function startGame() {
+  if (gameBootStarted || window.game) {
+    return;
+  }
+  if (window.innerWidth < 2 || window.innerHeight < 2) {
+    requestAnimationFrame(startGame);
+    return;
+  }
+
+  gameBootStarted = true;
+  hideCordovaSplash();
+
+  const parent = document.getElementById('content');
+  if (parent) {
+    parent.innerHTML = '';
+  }
+
+  try {
+    window.game = new Game();
+  } catch (bootError) {
+    gameBootStarted = false;
+    console.error('Game boot failed:', bootError);
+    return;
+  }
+
+  requestAnimationFrame(() => {
+    updateScaleFactorsFromGame(window.game);
+    window.game.scale.refresh();
+    if (typeof window.game.scale.updateBounds === 'function') {
+      window.game.scale.updateBounds();
+    }
+  });
+}
+
+if (window.cordova) {
+  document.addEventListener('deviceready', startGame, { once: true });
+  setTimeout(() => {
+    if (!window.game) {
+      startGame();
+    }
+  }, 3000);
+} else {
+  startGame();
+}

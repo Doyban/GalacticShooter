@@ -12,49 +12,53 @@
 		0509396B8CED42DD976C6396 /* CDVWKInAppBrowser.m in Sources */ = {isa = PBXBuildFile; fileRef = FFE0CA76E90E487B8FDB3357 /* CDVWKInAppBrowser.m */; };
 		079184E6ACEA4F08B66238C6 /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 95B40F6BB02D44109AA01548 /* MessageUI.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		098393FB88244FBEA7F50978 /* CDVInAppBrowserOptions.m in Sources */ = {isa = PBXBuildFile; fileRef = F963F2FCF763461B9078A07F /* CDVInAppBrowserOptions.m */; };
+		13A4EA16189D4A8EA313AFDA /* CDVWebViewEngine+FileXhrFix.m in Sources */ = {isa = PBXBuildFile; fileRef = 958316AE66D543658D6768F8 /* CDVWebViewEngine+FileXhrFix.m */; };
 		18DDF97502BE4031AF008436 /* CDVBuildInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = C7E474E1FE8F4D7394F96C12 /* CDVBuildInfo.m */; };
 		1D3623260D0F684500981E51 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 1D3623250D0F684500981E51 /* AppDelegate.m */; };
 		1D60589B0D05DD56006BFB54 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 29B97316FDCFA39411CA2CEA /* main.m */; };
+		1F7BE22FD22B449296C43395 /* AMBRewardedInterstitial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1519544ECBFC4055A85AAA50 /* AMBRewardedInterstitial.swift */; };
 		29B7214080DC4932811EB0E8 /* FacebookConnectPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 15BDCA7637624666B469DD0F /* FacebookConnectPlugin.m */; };
+		2CA0F6563E35438BA420D0B6 /* AMBPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD6DCCBE8C0C48FF83344EB9 /* AMBPlugin.swift */; };
+		2E55000276D1483CB8E02C1D /* AMBAppOpenAd.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10A981C7397F4DCCA7470B67 /* AMBAppOpenAd.swift */; };
 		301BF552109A68D80062928A /* libCordova.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 301BF535109A57CC0062928A /* libCordova.a */; settings = {ATTRIBUTES = (Required, ); }; };
 		302D95F114D2391D003F00A1 /* MainViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 302D95EF14D2391D003F00A1 /* MainViewController.m */; };
 		302D95F214D2391D003F00A1 /* MainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 302D95F014D2391D003F00A1 /* MainViewController.xib */; };
 		30FCD5724BCB4E2494684123 /* SocialSharing.m in Sources */ = {isa = PBXBuildFile; fileRef = B433B049198946349EE95E1F /* SocialSharing.m */; };
+		41EF7C2B233042B9B4F40A03 /* AMBGenerated.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF445AAD791B47C8B20DA2CD /* AMBGenerated.swift */; };
+		4A6E4C6F156B44A9AB904E4D /* AMBRewarded.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A2CFF8DF2634D07B3E4D7D3 /* AMBRewarded.swift */; };
+		60CCCA411F5748E583B94DE1 /* AMBNativeAd.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA02C8E705F14AF793BB42B5 /* AMBNativeAd.swift */; };
+		66177B34F6544B9187EBB164 /* AMBBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5486C9DD3374AAF998AF73E /* AMBBanner.swift */; };
 		6AFF5BF91D6E424B00AB3073 /* CDVLaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 6AFF5BF81D6E424B00AB3073 /* CDVLaunchScreen.storyboard */; };
 		7E3B680C16E24C41989F09FD /* SKProductDiscount+LocalizedPrice.m in Sources */ = {isa = PBXBuildFile; fileRef = DB8A459136B042F880AB03DC /* SKProductDiscount+LocalizedPrice.m */; };
+		84717C02883544BB87BC27B7 /* AMBAdBase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2370C060C8934A4AA31886BF /* AMBAdBase.swift */; };
 		8C07CC17EA674EB5A072AAF2 /* AppDelegate+CULPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 7FAA95D1A8C4406DBD6862E6 /* AppDelegate+CULPlugin.m */; };
 		8C9F6513B2044F2EB289B873 /* Social.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DF59CA214B9B4B82BD75B4EA /* Social.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		8D063821AB45493ABFA55E12 /* FileUtility.m in Sources */ = {isa = PBXBuildFile; fileRef = 511BAFBBC2544223A1E2D4FD /* FileUtility.m */; };
 		8DAC9D7F2D7F4B2AB70E5717 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 918BCC2BCAAC4A3698EED326 /* StoreKit.framework */; };
-		911418004F4D7B72919587F7 /* libPods-GalacticShooter.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 14FDE81A93DB05278BED4ABA /* libPods-GalacticShooter.a */; };
+		8DC89557F5CF4F72A7E12074 /* GalacticShooter.entitlements in Resources */ = {isa = PBXBuildFile; fileRef = D757DCA6784C48C2BBFABCB5 /* GalacticShooter.entitlements */; };
 		932EB0B46BFC4B928897C377 /* CBTBrowserTab.m in Sources */ = {isa = PBXBuildFile; fileRef = BE265A18CBB0411D97FF839D /* CBTBrowserTab.m */; };
 		99923B938DA84B00B5FB4DC8 /* CDVInAppBrowserNavigationController.m in Sources */ = {isa = PBXBuildFile; fileRef = 3AE450E9B5DF414086B56C18 /* CDVInAppBrowserNavigationController.m */; };
 		9DF4D254A2604E2F8C1642C9 /* NSBundle+CULPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 8E869CEC9C474962A468E367 /* NSBundle+CULPlugin.m */; };
+		A1B2C3D41E2F3A4B5C6D7E81 /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D61E2F3A4B5C6D7E81 /* SceneDelegate.m */; };
 		A1FE09907F4F4160A2913D10 /* CULConfigXmlParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 35AE32B61C934BB59B446124 /* CULConfigXmlParser.m */; };
+		B094383484ED446DB222A9CE /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8932FDD80F4040ECB1DB2B68 /* WebKit.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		B32DA526EA5D4FDB846648F4 /* CULHost.m in Sources */ = {isa = PBXBuildFile; fileRef = 342D65B927984F70AFE02DBB /* CULHost.m */; };
 		C813E24A2CFD4A74BC3F4A12 /* CDVPluginResult+CULPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 77303CEB8AA5479A8889EFF9 /* CDVPluginResult+CULPlugin.m */; };
 		D06CAD06FEAA461D8265C1B8 /* SafariViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 71A763BDD4A942F7A08C967D /* SafariViewController.m */; };
 		D1C1CCDCBAD2401BBED1F96E /* NSString+SSURLEncoding.m in Sources */ = {isa = PBXBuildFile; fileRef = CE4A9A0DE5534CD0AC2C6CBB /* NSString+SSURLEncoding.m */; };
+		D2353A58C58148FEA7D82CC7 /* AMBCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C814643A1D5458495753A59 /* AMBCore.swift */; };
+		D29A19E2278D4B2F98851023 /* AppTrackingTransparency.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 87A520B9D33A4B7DB20E2479 /* AppTrackingTransparency.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		D6B47103BCB14E8E99EB3A70 /* CULConfigJsonParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 5D0DEAD9689C45AF8FCB3B83 /* CULConfigJsonParser.m */; };
 		DAA8279CEBBE4891B1C5EA0B /* CULPath.m in Sources */ = {isa = PBXBuildFile; fileRef = 3B651FDF06D7491A9B0B0A2B /* CULPath.m */; };
 		DF5A8599BF164DFAB8E511AD /* CULXmlTags.m in Sources */ = {isa = PBXBuildFile; fileRef = 685267B5B6F3486983C23CAD /* CULXmlTags.m */; };
+		E029D280D0484F7585342A94 /* AMBContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA5AA5F363214119843CFE7A /* AMBContext.swift */; };
+		E03892B2C1E444F9810FD32B /* AMBInterstitial.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9259F65EE5D482BBCFBD18C /* AMBInterstitial.swift */; };
 		E31C210DD88B4D19A4179064 /* InAppPurchase.m in Sources */ = {isa = PBXBuildFile; fileRef = 8B4AE8EDC66349ECA2E73FA9 /* InAppPurchase.m */; };
 		E33B12184393467080BF6C29 /* CDVWKInAppBrowserUIDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 86617FD4274E4689A499ECCF /* CDVWKInAppBrowserUIDelegate.m */; };
 		E66A30B6164749B7B6CFA92C /* CULPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 050BE2DFD3F84C10BDA86D0A /* CULPlugin.m */; };
 		E95064AF53994F4CA15F4693 /* CDVInvokedUrlCommand+CULPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 48328654C83440F9B26BC3FF /* CDVInvokedUrlCommand+CULPlugin.m */; };
 		F75878366C104B3CB89164CD /* SKProduct+LocalizedPrice.m in Sources */ = {isa = PBXBuildFile; fileRef = 0F4B2137B4FF40BC9DB5DD29 /* SKProduct+LocalizedPrice.m */; };
-		44E2E4AA9CE84479A6BFB1BC /* AMBAdBase.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD85FC90089B458B986A2EE6 /* AMBAdBase.swift */; };
-		178BCAED55A749E0BC073695 /* AMBAppOpenAd.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA415DDDCB554EB89FA7D2F4 /* AMBAppOpenAd.swift */; };
-		1A2E56D7FD0D4B43A6F7A8B1 /* AMBBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0E13079D8C544BA8C9F297D /* AMBBanner.swift */; };
-		3A67ADD08D2945AA9F5EC7E5 /* AMBContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6876D7A087B443392C88120 /* AMBContext.swift */; };
-		93F61224D93A46699BD6432B /* AMBCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7843F75F12AF4638A3027799 /* AMBCore.swift */; };
-		82B9F47C71954B79BB428951 /* AMBGenerated.swift in Sources */ = {isa = PBXBuildFile; fileRef = 253D02EC0EF546B2A25B1689 /* AMBGenerated.swift */; };
-		B6C39A3023194F7E81328CFA /* AMBInterstitial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A883B1A60A49A08924657A /* AMBInterstitial.swift */; };
-		B15CC3AA997F4D82B0D8A766 /* AMBNativeAd.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C332E9BE1C14AF7A1BCF3A0 /* AMBNativeAd.swift */; };
-		03CB655CADA94163A1994EFC /* AMBPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = E665A312A4134958B2297B54 /* AMBPlugin.swift */; };
-		97CB4F9DBB554B179CF9F081 /* AMBRewarded.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2951A35A4D040A68E912959 /* AMBRewarded.swift */; };
-		F43B47B21DD646E4B2CED3FD /* AMBRewardedInterstitial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0781A107434A4FB2A654979D /* AMBRewardedInterstitial.swift */; };
-		B1509A85F01E4F3182914BF6 /* AppTrackingTransparency.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2C226E3EF15642C5A7523ED8 /* AppTrackingTransparency.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
+		F86963A94606D845C9721BFC /* Pods_GalacticShooter.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B3656D06FD04BE4ACD5D8D53 /* Pods_GalacticShooter.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -86,13 +90,17 @@
 		0207DA571B56EA530066E2B4 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = GalacticShooter/Images.xcassets; sourceTree = SOURCE_ROOT; };
 		050BE2DFD3F84C10BDA86D0A /* CULPlugin.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = CULPlugin.m; path = "cordova-universal-links-plugin/CULPlugin.m"; sourceTree = "<group>"; };
 		0F4B2137B4FF40BC9DB5DD29 /* SKProduct+LocalizedPrice.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = "SKProduct+LocalizedPrice.m"; path = "cordova-plugin-purchase/SKProduct+LocalizedPrice.m"; sourceTree = "<group>"; };
+		10A981C7397F4DCCA7470B67 /* AMBAppOpenAd.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AMBAppOpenAd.swift; path = "admob-plus-cordova/AMBAppOpenAd.swift"; sourceTree = "<group>"; };
 		11B70A77299239B7ED7BEEB6 /* Pods-GalacticShooter.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GalacticShooter.release.xcconfig"; path = "Target Support Files/Pods-GalacticShooter/Pods-GalacticShooter.release.xcconfig"; sourceTree = "<group>"; };
-		14FDE81A93DB05278BED4ABA /* libPods-GalacticShooter.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-GalacticShooter.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1519544ECBFC4055A85AAA50 /* AMBRewardedInterstitial.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AMBRewardedInterstitial.swift; path = "admob-plus-cordova/AMBRewardedInterstitial.swift"; sourceTree = "<group>"; };
 		15BDCA7637624666B469DD0F /* FacebookConnectPlugin.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = FacebookConnectPlugin.m; path = "cordova-plugin-facebook-connect/FacebookConnectPlugin.m"; sourceTree = "<group>"; };
 		1D3623240D0F684500981E51 /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		1D3623250D0F684500981E51 /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
 		1D6058910D05DD3D006BFB54 /* GalacticShooter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GalacticShooter.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2370C060C8934A4AA31886BF /* AMBAdBase.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AMBAdBase.swift; path = "admob-plus-cordova/AMBAdBase.swift"; sourceTree = "<group>"; };
 		29B97316FDCFA39411CA2CEA /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		2A2CFF8DF2634D07B3E4D7D3 /* AMBRewarded.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AMBRewarded.swift; path = "admob-plus-cordova/AMBRewarded.swift"; sourceTree = "<group>"; };
+		2C814643A1D5458495753A59 /* AMBCore.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AMBCore.swift; path = "admob-plus-cordova/AMBCore.swift"; sourceTree = "<group>"; };
 		301BF52D109A57CC0062928A /* CordovaLib.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = CordovaLib.xcodeproj; path = CordovaLib/CordovaLib.xcodeproj; sourceTree = "<group>"; };
 		301BF56E109A69640062928A /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; path = www; sourceTree = SOURCE_ROOT; };
 		302D95EE14D2391D003F00A1 /* MainViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MainViewController.h; sourceTree = "<group>"; };
@@ -103,7 +111,7 @@
 		3047A5111AB8059700498E2A /* build.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = build.xcconfig; path = cordova/build.xcconfig; sourceTree = SOURCE_ROOT; };
 		317A832158D04CF3A0ED40A6 /* FacebookConnectPlugin.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = FacebookConnectPlugin.h; path = "cordova-plugin-facebook-connect/FacebookConnectPlugin.h"; sourceTree = "<group>"; };
 		32CA4F630368D1EE00C91783 /* GalacticShooter-Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "GalacticShooter-Prefix.pch"; sourceTree = "<group>"; };
-		32FAF385E74F4D58B5BD3A24 /* SafariServices.framework */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = wrapper.framework; name = SafariServices.framework; path = System/Library/Frameworks/SafariServices.framework; sourceTree = SDKROOT; };
+		32FAF385E74F4D58B5BD3A24 /* SafariServices.framework */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = wrapper.framework; name = SafariServices.framework; path = System/Library/Frameworks/SafariServices.framework; sourceTree = SDKROOT; };
 		342D65B927984F70AFE02DBB /* CULHost.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = CULHost.m; path = "cordova-universal-links-plugin/Model/CULHost.m"; sourceTree = "<group>"; };
 		35AE32B61C934BB59B446124 /* CULConfigXmlParser.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = CULConfigXmlParser.m; path = "cordova-universal-links-plugin/Parser/XML/CULConfigXmlParser.m"; sourceTree = "<group>"; };
 		3AE450E9B5DF414086B56C18 /* CDVInAppBrowserNavigationController.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = CDVInAppBrowserNavigationController.m; path = "cordova-plugin-inappbrowser/CDVInAppBrowserNavigationController.m"; sourceTree = "<group>"; };
@@ -113,6 +121,7 @@
 		4EA4D24051A24E8AAA02EDE8 /* NSBundle+CULPlugin.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = "NSBundle+CULPlugin.h"; path = "cordova-universal-links-plugin/Utils/NSBundle+CULPlugin.h"; sourceTree = "<group>"; };
 		511BAFBBC2544223A1E2D4FD /* FileUtility.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = FileUtility.m; path = "cordova-plugin-purchase/FileUtility.m"; sourceTree = "<group>"; };
 		5D0DEAD9689C45AF8FCB3B83 /* CULConfigJsonParser.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = CULConfigJsonParser.m; path = "cordova-universal-links-plugin/Parser/JSON/CULConfigJsonParser.m"; sourceTree = "<group>"; };
+		654C34B737CF427EACB1A223 /* CDVWebViewEngine+FileXhrFix.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = "CDVWebViewEngine+FileXhrFix.h"; path = "@ahovakimyan/cordova-plugin-wkwebviewxhrfix/CDVWebViewEngine+FileXhrFix.h"; sourceTree = "<group>"; };
 		685267B5B6F3486983C23CAD /* CULXmlTags.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = CULXmlTags.m; path = "cordova-universal-links-plugin/Parser/XML/CULXmlTags.m"; sourceTree = "<group>"; };
 		6AFF5BF81D6E424B00AB3073 /* CDVLaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = CDVLaunchScreen.storyboard; path = GalacticShooter/CDVLaunchScreen.storyboard; sourceTree = SOURCE_ROOT; };
 		6BC37FD470974005A62447CB /* NSString+SSURLEncoding.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = "NSString+SSURLEncoding.h"; path = "cordova-plugin-x-socialsharing/NSString+SSURLEncoding.h"; sourceTree = "<group>"; };
@@ -124,51 +133,52 @@
 		7FAA95D1A8C4406DBD6862E6 /* AppDelegate+CULPlugin.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = "AppDelegate+CULPlugin.m"; path = "cordova-universal-links-plugin/AppDelegate+CULPlugin.m"; sourceTree = "<group>"; };
 		81CB8E411BA84379BBC81A92 /* SafariViewController.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = SafariViewController.h; path = "cordova-plugin-safariviewcontroller/SafariViewController.h"; sourceTree = "<group>"; };
 		86617FD4274E4689A499ECCF /* CDVWKInAppBrowserUIDelegate.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = CDVWKInAppBrowserUIDelegate.m; path = "cordova-plugin-inappbrowser/CDVWKInAppBrowserUIDelegate.m"; sourceTree = "<group>"; };
+		87A520B9D33A4B7DB20E2479 /* AppTrackingTransparency.framework */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = wrapper.framework; name = AppTrackingTransparency.framework; path = System/Library/Frameworks/AppTrackingTransparency.framework; sourceTree = SDKROOT; };
+		8932FDD80F4040ECB1DB2B68 /* WebKit.framework */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
 		8B4AE8EDC66349ECA2E73FA9 /* InAppPurchase.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = InAppPurchase.m; path = "cordova-plugin-purchase/InAppPurchase.m"; sourceTree = "<group>"; };
 		8D1107310486CEB800E47090 /* GalacticShooter-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GalacticShooter-Info.plist"; path = "GalacticShooter/GalacticShooter-Info.plist"; plistStructureDefinitionIdentifier = "com.apple.xcode.plist.structure-definition.iphone.info-plist"; sourceTree = SOURCE_ROOT; };
 		8E869CEC9C474962A468E367 /* NSBundle+CULPlugin.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = "NSBundle+CULPlugin.m"; path = "cordova-universal-links-plugin/Utils/NSBundle+CULPlugin.m"; sourceTree = "<group>"; };
-		918BCC2BCAAC4A3698EED326 /* StoreKit.framework */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
+		918BCC2BCAAC4A3698EED326 /* StoreKit.framework */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		922FD38FB2BF4C6E843A9415 /* CDVWKInAppBrowserUIDelegate.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = CDVWKInAppBrowserUIDelegate.h; path = "cordova-plugin-inappbrowser/CDVWKInAppBrowserUIDelegate.h"; sourceTree = "<group>"; };
 		9366858D691149D58A1FDAD6 /* CDVBuildInfo.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = CDVBuildInfo.h; path = "cordova-plugin-buildinfo/CDVBuildInfo.h"; sourceTree = "<group>"; };
 		94736D043DF442C3A75B8ABC /* SKProduct+LocalizedPrice.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = "SKProduct+LocalizedPrice.h"; path = "cordova-plugin-purchase/SKProduct+LocalizedPrice.h"; sourceTree = "<group>"; };
-		95B40F6BB02D44109AA01548 /* MessageUI.framework */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = wrapper.framework; name = MessageUI.framework; path = System/Library/Frameworks/MessageUI.framework; sourceTree = SDKROOT; };
+		958316AE66D543658D6768F8 /* CDVWebViewEngine+FileXhrFix.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = "CDVWebViewEngine+FileXhrFix.m"; path = "@ahovakimyan/cordova-plugin-wkwebviewxhrfix/CDVWebViewEngine+FileXhrFix.m"; sourceTree = "<group>"; };
+		95B40F6BB02D44109AA01548 /* MessageUI.framework */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = wrapper.framework; name = MessageUI.framework; path = System/Library/Frameworks/MessageUI.framework; sourceTree = SDKROOT; };
 		9B64C1BDACB14141957B9294 /* SocialSharing.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = SocialSharing.h; path = "cordova-plugin-x-socialsharing/SocialSharing.h"; sourceTree = "<group>"; };
+		A1B2C3D51E2F3A4B5C6D7E81 /* SceneDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
+		A1B2C3D61E2F3A4B5C6D7E81 /* SceneDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
 		A565329C9FAB4992A81CECB6 /* CBTBrowserTab.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = CBTBrowserTab.h; path = "cordova-plugin-browsertab/CBTBrowserTab.h"; sourceTree = "<group>"; };
+		B3656D06FD04BE4ACD5D8D53 /* Pods_GalacticShooter.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_GalacticShooter.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		B433B049198946349EE95E1F /* SocialSharing.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = SocialSharing.m; path = "cordova-plugin-x-socialsharing/SocialSharing.m"; sourceTree = "<group>"; };
+		BA5AA5F363214119843CFE7A /* AMBContext.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AMBContext.swift; path = "admob-plus-cordova/AMBContext.swift"; sourceTree = "<group>"; };
 		BD1CE4A494D3485F809AC828 /* CULPath.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = CULPath.h; path = "cordova-universal-links-plugin/Model/CULPath.h"; sourceTree = "<group>"; };
+		BD6DCCBE8C0C48FF83344EB9 /* AMBPlugin.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AMBPlugin.swift; path = "admob-plus-cordova/AMBPlugin.swift"; sourceTree = "<group>"; };
 		BE265A18CBB0411D97FF839D /* CBTBrowserTab.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = CBTBrowserTab.m; path = "cordova-plugin-browsertab/CBTBrowserTab.m"; sourceTree = "<group>"; };
 		C2AA03EDFF424B17922D6A48 /* CULPlugin.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = CULPlugin.h; path = "cordova-universal-links-plugin/CULPlugin.h"; sourceTree = "<group>"; };
 		C39C976365DD48708425A06B /* CDVInAppBrowserOptions.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = CDVInAppBrowserOptions.h; path = "cordova-plugin-inappbrowser/CDVInAppBrowserOptions.h"; sourceTree = "<group>"; };
+		C5486C9DD3374AAF998AF73E /* AMBBanner.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AMBBanner.swift; path = "admob-plus-cordova/AMBBanner.swift"; sourceTree = "<group>"; };
 		C7E474E1FE8F4D7394F96C12 /* CDVBuildInfo.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = CDVBuildInfo.m; path = "cordova-plugin-buildinfo/CDVBuildInfo.m"; sourceTree = "<group>"; };
 		CD41B08AA87743008ED2EB9C /* CULHost.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = CULHost.h; path = "cordova-universal-links-plugin/Model/CULHost.h"; sourceTree = "<group>"; };
 		CD420E4F0B7045118D07D225 /* InAppPurchase.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = InAppPurchase.h; path = "cordova-plugin-purchase/InAppPurchase.h"; sourceTree = "<group>"; };
 		CE4A9A0DE5534CD0AC2C6CBB /* NSString+SSURLEncoding.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = "NSString+SSURLEncoding.m"; path = "cordova-plugin-x-socialsharing/NSString+SSURLEncoding.m"; sourceTree = "<group>"; };
+		D757DCA6784C48C2BBFABCB5 /* GalacticShooter.entitlements */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 520958554889; includeInIndex = 0; lastKnownFileType = unknown; path = GalacticShooter.entitlements; sourceTree = "<group>"; };
 		D9CB749D0FC349F696C8770F /* FileUtility.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = FileUtility.h; path = "cordova-plugin-purchase/FileUtility.h"; sourceTree = "<group>"; };
 		DB8A459136B042F880AB03DC /* SKProductDiscount+LocalizedPrice.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = "SKProductDiscount+LocalizedPrice.m"; path = "cordova-plugin-purchase/SKProductDiscount+LocalizedPrice.m"; sourceTree = "<group>"; };
 		DE63149F24FC41B383063BB7 /* SKProductDiscount+LocalizedPrice.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = "SKProductDiscount+LocalizedPrice.h"; path = "cordova-plugin-purchase/SKProductDiscount+LocalizedPrice.h"; sourceTree = "<group>"; };
-		DF59CA214B9B4B82BD75B4EA /* Social.framework */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = wrapper.framework; name = Social.framework; path = System/Library/Frameworks/Social.framework; sourceTree = SDKROOT; };
+		DF445AAD791B47C8B20DA2CD /* AMBGenerated.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AMBGenerated.swift; path = "admob-plus-cordova/AMBGenerated.swift"; sourceTree = "<group>"; };
+		DF59CA214B9B4B82BD75B4EA /* Social.framework */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = wrapper.framework; name = Social.framework; path = System/Library/Frameworks/Social.framework; sourceTree = SDKROOT; };
 		E3ED5FA114615B2A8744BFD6 /* Pods-GalacticShooter.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GalacticShooter.debug.xcconfig"; path = "Target Support Files/Pods-GalacticShooter/Pods-GalacticShooter.debug.xcconfig"; sourceTree = "<group>"; };
 		E7F093EE2541479389B3E6A7 /* CULConfigXmlParser.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = CULConfigXmlParser.h; path = "cordova-universal-links-plugin/Parser/XML/CULConfigXmlParser.h"; sourceTree = "<group>"; };
 		E96D428046114C598DB0E94F /* CDVInAppBrowserNavigationController.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = CDVInAppBrowserNavigationController.h; path = "cordova-plugin-inappbrowser/CDVInAppBrowserNavigationController.h"; sourceTree = "<group>"; };
+		EA02C8E705F14AF793BB42B5 /* AMBNativeAd.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AMBNativeAd.swift; path = "admob-plus-cordova/AMBNativeAd.swift"; sourceTree = "<group>"; };
 		EB87FDF31871DA8E0020F90C /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; name = www; path = ../../www; sourceTree = "<group>"; };
 		EB87FDF41871DAF40020F90C /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = config.xml; path = ../../config.xml; sourceTree = "<group>"; };
 		ED33DF2A687741AEAF9F8254 /* Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "Bridging-Header.h"; sourceTree = "<group>"; };
 		ED55118A9D5C4ADB834EA752 /* CDVWKInAppBrowser.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = CDVWKInAppBrowser.h; path = "cordova-plugin-inappbrowser/CDVWKInAppBrowser.h"; sourceTree = "<group>"; };
 		F840E1F0165FE0F500CFE078 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = config.xml; path = GalacticShooter/config.xml; sourceTree = "<group>"; };
+		F9259F65EE5D482BBCFBD18C /* AMBInterstitial.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AMBInterstitial.swift; path = "admob-plus-cordova/AMBInterstitial.swift"; sourceTree = "<group>"; };
 		F963F2FCF763461B9078A07F /* CDVInAppBrowserOptions.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = CDVInAppBrowserOptions.m; path = "cordova-plugin-inappbrowser/CDVInAppBrowserOptions.m"; sourceTree = "<group>"; };
 		FFE0CA76E90E487B8FDB3357 /* CDVWKInAppBrowser.m */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.objc; name = CDVWKInAppBrowser.m; path = "cordova-plugin-inappbrowser/CDVWKInAppBrowser.m"; sourceTree = "<group>"; };
-		FD85FC90089B458B986A2EE6 /* AMBAdBase.swift */ = {isa = PBXFileReference; name = "AMBAdBase.swift"; path = "admob-plus-cordova/AMBAdBase.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; explicitFileType = undefined; includeInIndex = 0; };
-		AA415DDDCB554EB89FA7D2F4 /* AMBAppOpenAd.swift */ = {isa = PBXFileReference; name = "AMBAppOpenAd.swift"; path = "admob-plus-cordova/AMBAppOpenAd.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; explicitFileType = undefined; includeInIndex = 0; };
-		B0E13079D8C544BA8C9F297D /* AMBBanner.swift */ = {isa = PBXFileReference; name = "AMBBanner.swift"; path = "admob-plus-cordova/AMBBanner.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; explicitFileType = undefined; includeInIndex = 0; };
-		F6876D7A087B443392C88120 /* AMBContext.swift */ = {isa = PBXFileReference; name = "AMBContext.swift"; path = "admob-plus-cordova/AMBContext.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; explicitFileType = undefined; includeInIndex = 0; };
-		7843F75F12AF4638A3027799 /* AMBCore.swift */ = {isa = PBXFileReference; name = "AMBCore.swift"; path = "admob-plus-cordova/AMBCore.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; explicitFileType = undefined; includeInIndex = 0; };
-		253D02EC0EF546B2A25B1689 /* AMBGenerated.swift */ = {isa = PBXFileReference; name = "AMBGenerated.swift"; path = "admob-plus-cordova/AMBGenerated.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; explicitFileType = undefined; includeInIndex = 0; };
-		88A883B1A60A49A08924657A /* AMBInterstitial.swift */ = {isa = PBXFileReference; name = "AMBInterstitial.swift"; path = "admob-plus-cordova/AMBInterstitial.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; explicitFileType = undefined; includeInIndex = 0; };
-		4C332E9BE1C14AF7A1BCF3A0 /* AMBNativeAd.swift */ = {isa = PBXFileReference; name = "AMBNativeAd.swift"; path = "admob-plus-cordova/AMBNativeAd.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; explicitFileType = undefined; includeInIndex = 0; };
-		E665A312A4134958B2297B54 /* AMBPlugin.swift */ = {isa = PBXFileReference; name = "AMBPlugin.swift"; path = "admob-plus-cordova/AMBPlugin.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; explicitFileType = undefined; includeInIndex = 0; };
-		D2951A35A4D040A68E912959 /* AMBRewarded.swift */ = {isa = PBXFileReference; name = "AMBRewarded.swift"; path = "admob-plus-cordova/AMBRewarded.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; explicitFileType = undefined; includeInIndex = 0; };
-		0781A107434A4FB2A654979D /* AMBRewardedInterstitial.swift */ = {isa = PBXFileReference; name = "AMBRewardedInterstitial.swift"; path = "admob-plus-cordova/AMBRewardedInterstitial.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; explicitFileType = undefined; includeInIndex = 0; };
-		2C226E3EF15642C5A7523ED8 /* AppTrackingTransparency.framework */ = {isa = PBXFileReference; name = "AppTrackingTransparency.framework"; path = "System/Library/Frameworks/AppTrackingTransparency.framework"; sourceTree = SDKROOT; fileEncoding = undefined; lastKnownFileType = wrapper.framework; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -181,8 +191,9 @@
 				079184E6ACEA4F08B66238C6 /* MessageUI.framework in Frameworks */,
 				04B5998C5EB140279666C207 /* SafariServices.framework in Frameworks */,
 				8DAC9D7F2D7F4B2AB70E5717 /* StoreKit.framework in Frameworks */,
-				911418004F4D7B72919587F7 /* libPods-GalacticShooter.a in Frameworks */,
-				B1509A85F01E4F3182914BF6 /* AppTrackingTransparency.framework in Frameworks */,
+				B094383484ED446DB222A9CE /* WebKit.framework in Frameworks */,
+				D29A19E2278D4B2F98851023 /* AppTrackingTransparency.framework in Frameworks */,
+				F86963A94606D845C9721BFC /* Pods_GalacticShooter.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -197,6 +208,8 @@
 				302D95F014D2391D003F00A1 /* MainViewController.xib */,
 				1D3623240D0F684500981E51 /* AppDelegate.h */,
 				1D3623250D0F684500981E51 /* AppDelegate.m */,
+				A1B2C3D51E2F3A4B5C6D7E81 /* SceneDelegate.h */,
+				A1B2C3D61E2F3A4B5C6D7E81 /* SceneDelegate.m */,
 			);
 			name = Classes;
 			path = GalacticShooter/Classes;
@@ -210,7 +223,7 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		29B97314FDCFA39411CA2CEA = {
+		29B97314FDCFA39411CA2CEA /* CustomTemplate */ = {
 			isa = PBXGroup;
 			children = (
 				EB87FDF41871DAF40020F90C /* config.xml */,
@@ -246,6 +259,7 @@
 				3047A50E1AB8057F00498E2A /* config */,
 				8D1107310486CEB800E47090 /* GalacticShooter-Info.plist */,
 				6AFF5BF81D6E424B00AB3073 /* CDVLaunchScreen.storyboard */,
+				D757DCA6784C48C2BBFABCB5 /* GalacticShooter.entitlements */,
 			);
 			name = Resources;
 			path = GalacticShooter/Resources;
@@ -258,8 +272,9 @@
 				95B40F6BB02D44109AA01548 /* MessageUI.framework */,
 				32FAF385E74F4D58B5BD3A24 /* SafariServices.framework */,
 				918BCC2BCAAC4A3698EED326 /* StoreKit.framework */,
-				14FDE81A93DB05278BED4ABA /* libPods-GalacticShooter.a */,
-				2C226E3EF15642C5A7523ED8 /* AppTrackingTransparency.framework */,
+				8932FDD80F4040ECB1DB2B68 /* WebKit.framework */,
+				87A520B9D33A4B7DB20E2479 /* AppTrackingTransparency.framework */,
+				B3656D06FD04BE4ACD5D8D53 /* Pods_GalacticShooter.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -334,17 +349,19 @@
 				94736D043DF442C3A75B8ABC /* SKProduct+LocalizedPrice.h */,
 				DE63149F24FC41B383063BB7 /* SKProductDiscount+LocalizedPrice.h */,
 				D9CB749D0FC349F696C8770F /* FileUtility.h */,
-				FD85FC90089B458B986A2EE6 /* AMBAdBase.swift */,
-				AA415DDDCB554EB89FA7D2F4 /* AMBAppOpenAd.swift */,
-				B0E13079D8C544BA8C9F297D /* AMBBanner.swift */,
-				F6876D7A087B443392C88120 /* AMBContext.swift */,
-				7843F75F12AF4638A3027799 /* AMBCore.swift */,
-				253D02EC0EF546B2A25B1689 /* AMBGenerated.swift */,
-				88A883B1A60A49A08924657A /* AMBInterstitial.swift */,
-				4C332E9BE1C14AF7A1BCF3A0 /* AMBNativeAd.swift */,
-				E665A312A4134958B2297B54 /* AMBPlugin.swift */,
-				D2951A35A4D040A68E912959 /* AMBRewarded.swift */,
-				0781A107434A4FB2A654979D /* AMBRewardedInterstitial.swift */,
+				958316AE66D543658D6768F8 /* CDVWebViewEngine+FileXhrFix.m */,
+				654C34B737CF427EACB1A223 /* CDVWebViewEngine+FileXhrFix.h */,
+				2370C060C8934A4AA31886BF /* AMBAdBase.swift */,
+				10A981C7397F4DCCA7470B67 /* AMBAppOpenAd.swift */,
+				C5486C9DD3374AAF998AF73E /* AMBBanner.swift */,
+				BA5AA5F363214119843CFE7A /* AMBContext.swift */,
+				2C814643A1D5458495753A59 /* AMBCore.swift */,
+				DF445AAD791B47C8B20DA2CD /* AMBGenerated.swift */,
+				F9259F65EE5D482BBCFBD18C /* AMBInterstitial.swift */,
+				EA02C8E705F14AF793BB42B5 /* AMBNativeAd.swift */,
+				BD6DCCBE8C0C48FF83344EB9 /* AMBPlugin.swift */,
+				2A2CFF8DF2634D07B3E4D7D3 /* AMBRewarded.swift */,
+				1519544ECBFC4055A85AAA50 /* AMBRewardedInterstitial.swift */,
 			);
 			name = Plugins;
 			path = GalacticShooter/Plugins;
@@ -356,7 +373,6 @@
 				E3ED5FA114615B2A8744BFD6 /* Pods-GalacticShooter.debug.xcconfig */,
 				11B70A77299239B7ED7BEEB6 /* Pods-GalacticShooter.release.xcconfig */,
 			);
-			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
@@ -381,7 +397,8 @@
 				1D60588D0D05DD3D006BFB54 /* Resources */,
 				1D60588E0D05DD3D006BFB54 /* Sources */,
 				1D60588F0D05DD3D006BFB54 /* Frameworks */,
-				DBCD2225E2D237943F8790FA /* [CP] Copy Pods Resources */,
+				AC3BBED016ADF732C948AC36 /* [CP] Embed Pods Frameworks */,
+				A1B2C3D4E5F6789012345678 /* [CP] Embed Privacy Manifests */,
 			);
 			buildRules = (
 			);
@@ -400,11 +417,6 @@
 			isa = PBXProject;
 			attributes = {
 				LastUpgradeCheck = 1130;
-				TargetAttributes = {
-					1D6058900D05DD3D006BFB54 = {
-						ProvisioningStyle = Automatic;
-					};
-				};
 			};
 			buildConfigurationList = C01FCF4E08A954540054247B /* Build configuration list for PBXProject "GalacticShooter" */;
 			compatibilityVersion = "Xcode 11.0";
@@ -414,7 +426,7 @@
 				en,
 				Base,
 			);
-			mainGroup = 29B97314FDCFA39411CA2CEA;
+			mainGroup = 29B97314FDCFA39411CA2CEA /* CustomTemplate */;
 			productRefGroup = 19C28FACFE9D520D11CA2CBB /* Products */;
 			projectDirPath = "";
 			projectReferences = (
@@ -455,6 +467,7 @@
 				302D95F214D2391D003F00A1 /* MainViewController.xib in Resources */,
 				0207DA581B56EA530066E2B4 /* Images.xcassets in Resources */,
 				6AFF5BF91D6E424B00AB3073 /* CDVLaunchScreen.storyboard in Resources */,
+				8DC89557F5CF4F72A7E12074 /* GalacticShooter.entitlements in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -495,24 +508,43 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"$SRCROOT/GalacticShooter/Scripts/copy-www-build-step.sh\"";
+			shellScript = "\"$SRCROOT/GalacticShooter/Scripts/copy-www-build-step.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		DBCD2225E2D237943F8790FA /* [CP] Copy Pods Resources */ = {
+		A1B2C3D4E5F6789012345678 /* [CP] Embed Privacy Manifests */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "[CP] Embed Privacy Manifests";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/GalacticShooter/Scripts/embed-privacy-manifests.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		AC3BBED016ADF732C948AC36 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-GalacticShooter/Pods-GalacticShooter-resources-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-GalacticShooter/Pods-GalacticShooter-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			name = "[CP] Copy Pods Resources";
+			inputPaths = (
+			);
+			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-GalacticShooter/Pods-GalacticShooter-resources-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-GalacticShooter/Pods-GalacticShooter-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-GalacticShooter/Pods-GalacticShooter-resources.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-GalacticShooter/Pods-GalacticShooter-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -523,6 +555,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1D60589B0D05DD56006BFB54 /* main.m in Sources */,
+				A1B2C3D41E2F3A4B5C6D7E81 /* SceneDelegate.m in Sources */,
 				1D3623260D0F684500981E51 /* AppDelegate.m in Sources */,
 				302D95F114D2391D003F00A1 /* MainViewController.m in Sources */,
 				29B7214080DC4932811EB0E8 /* FacebookConnectPlugin.m in Sources */,
@@ -549,17 +582,18 @@
 				F75878366C104B3CB89164CD /* SKProduct+LocalizedPrice.m in Sources */,
 				7E3B680C16E24C41989F09FD /* SKProductDiscount+LocalizedPrice.m in Sources */,
 				8D063821AB45493ABFA55E12 /* FileUtility.m in Sources */,
-				44E2E4AA9CE84479A6BFB1BC /* AMBAdBase.swift in Sources */,
-				178BCAED55A749E0BC073695 /* AMBAppOpenAd.swift in Sources */,
-				1A2E56D7FD0D4B43A6F7A8B1 /* AMBBanner.swift in Sources */,
-				3A67ADD08D2945AA9F5EC7E5 /* AMBContext.swift in Sources */,
-				93F61224D93A46699BD6432B /* AMBCore.swift in Sources */,
-				82B9F47C71954B79BB428951 /* AMBGenerated.swift in Sources */,
-				B6C39A3023194F7E81328CFA /* AMBInterstitial.swift in Sources */,
-				B15CC3AA997F4D82B0D8A766 /* AMBNativeAd.swift in Sources */,
-				03CB655CADA94163A1994EFC /* AMBPlugin.swift in Sources */,
-				97CB4F9DBB554B179CF9F081 /* AMBRewarded.swift in Sources */,
-				F43B47B21DD646E4B2CED3FD /* AMBRewardedInterstitial.swift in Sources */,
+				13A4EA16189D4A8EA313AFDA /* CDVWebViewEngine+FileXhrFix.m in Sources */,
+				84717C02883544BB87BC27B7 /* AMBAdBase.swift in Sources */,
+				2E55000276D1483CB8E02C1D /* AMBAppOpenAd.swift in Sources */,
+				66177B34F6544B9187EBB164 /* AMBBanner.swift in Sources */,
+				E029D280D0484F7585342A94 /* AMBContext.swift in Sources */,
+				D2353A58C58148FEA7D82CC7 /* AMBCore.swift in Sources */,
+				41EF7C2B233042B9B4F40A03 /* AMBGenerated.swift in Sources */,
+				E03892B2C1E444F9810FD32B /* AMBInterstitial.swift in Sources */,
+				60CCCA411F5748E583B94DE1 /* AMBNativeAd.swift in Sources */,
+				2CA0F6563E35438BA420D0B6 /* AMBPlugin.swift in Sources */,
+				4A6E4C6F156B44A9AB904E4D /* AMBRewarded.swift in Sources */,
+				1F7BE22FD22B449296C43395 /* AMBRewardedInterstitial.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -582,7 +616,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_ENTITLEMENTS = GalacticShooter/Resources/GalacticShooter.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				DEVELOPMENT_TEAM = 9D3QHQ7CMS;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
@@ -590,10 +628,12 @@
 				GCC_THUMB_SUPPORT = NO;
 				GCC_VERSION = "";
 				INFOPLIST_FILE = "GalacticShooter/GalacticShooter-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.action-games";
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.doyban.galacticshooter;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_WORKSPACE = NO;
 			};
@@ -607,16 +647,23 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_ENTITLEMENTS = GalacticShooter/Resources/GalacticShooter.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = YES;
+				DEVELOPMENT_TEAM = 9D3QHQ7CMS;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "GalacticShooter/GalacticShooter-Prefix.pch";
 				GCC_THUMB_SUPPORT = NO;
 				GCC_VERSION = "";
 				INFOPLIST_FILE = "GalacticShooter/GalacticShooter-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.action-games";
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.doyban.galacticshooter;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_WORKSPACE = NO;
 			};
@@ -646,6 +693,7 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_ENTITLEMENTS = GalacticShooter/Resources/GalacticShooter.entitlements;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = c99;
@@ -658,6 +706,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = NO;
@@ -689,6 +738,7 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_ENTITLEMENTS = GalacticShooter/Resources/GalacticShooter.entitlements;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = c99;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -700,6 +750,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = NO;
 				WK_WEB_VIEW_ONLY = 1;

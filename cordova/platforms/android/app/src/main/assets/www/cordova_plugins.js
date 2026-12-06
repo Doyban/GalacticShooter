@@ -99,6 +99,7 @@ cordova.define('cordova/plugin_list', function(require, exports, module) {
     "cordova-universal-links-plugin": "1.2.1",
     "cordova-plugin-safariviewcontroller": "2.0.0",
     "cordova-plugin-purchase": "13.11.1",
-    "admob-plus-cordova": "2.0.0-alpha.18"
+    "@ahovakimyan/cordova-plugin-wkwebviewxhrfix": "1.0.2",
+    "admob-plus-cordova": "1.28.0"
   };
 });

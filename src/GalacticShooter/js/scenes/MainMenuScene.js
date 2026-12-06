@@ -2,6 +2,11 @@ import Phaser from 'phaser';
 import ScrollingBackground from '../prefabs/ScrollingBackground';
 import { getAuth, signInWithRedirect, getRedirectResult, GoogleAuthProvider } from 'firebase/auth/cordova';
 import { scalePercX, scalePercY } from '../game';
+import {
+  bindCordovaSceneTaps,
+  isCordovaTouchDevice,
+  refreshCordovaInputAfterOverlay,
+} from '../cordovaInput';
 
 /**
  * @class MainMenuScene
@@ -25,6 +30,24 @@ export default class MainMenuScene extends Phaser.Scene {
    * @returns {void}
    */
   preload() {
+    const joystickReady = !!(
+      this.plugins.get('rexvirtualjoystickplugin') ||
+      (this.game &&
+        this.game.plugins &&
+        this.game.plugins.get('rexvirtualjoystickplugin'))
+    );
+    const assetsReady =
+      this.textures.exists('button_play_image') &&
+      this.textures.exists('gui') &&
+      this.textures.exists('uiicons') &&
+      this.textures.exists('joystick') &&
+      this.cache.bitmapFont.exists('space_font') &&
+      joystickReady;
+
+    if (assetsReady) {
+      return;
+    }
+
     // Load sounds.
     this.load.audio('button_down_audio', [
       'assets/audio/button_down.ogg',
@@ -62,6 +85,18 @@ export default class MainMenuScene extends Phaser.Scene {
       'assets/bitmapfonts/spacefont.png',
       'assets/bitmapfonts/spacefont.xml'
     );
+
+    if (!joystickReady) {
+      this.load.plugin(
+        'rexvirtualjoystickplugin',
+        'plugins/rexvirtualjoystickplugin.min.js'
+      );
+      this.load.atlas(
+        'joystick',
+        'assets/images/generic-joystick.png',
+        'assets/json/generic-joystick.json'
+      );
+    }
   }
 
   /**
@@ -71,6 +106,9 @@ export default class MainMenuScene extends Phaser.Scene {
    * @returns {void}
    */
   create() {
+    const isMobileLayout =
+      !this.game.device.os.desktop || navigator.maxTouchPoints > 0;
+
     // Add empty array for buttons creating the MainMenuScene.
     this.menuButtons = [];
 
@@ -101,7 +139,7 @@ export default class MainMenuScene extends Phaser.Scene {
     );
 
     // Scale retstart play and title accordingly to the desired platform.
-    if (!this.game.device.os.desktop) {
+    if (isMobileLayout) {
       this.button_play.setScale(scalePercX, scalePercY);
     } else {
       this.title.setFontSize(40);
@@ -110,40 +148,64 @@ export default class MainMenuScene extends Phaser.Scene {
       this.button_play.setScale(0.8);
     }
 
-    this.button_play.setInteractive(); // Set button play image to be interactive.
+    this._useCordovaTaps = isCordovaTouchDevice();
+    this._startingGame = false;
 
-    // Add pointer events with its appropriate textures, and audios.
-    this.button_play.on('pointerover', function () {
-      this.button_play.setTexture('button_play_hover_image');
-      this.sounds.button_over.play();
-    }, this);
-    this.button_play.on('pointerout', function () {
-      this.setTexture('button_play_image');
+    this.button_play.setDepth(20);
+
+    if (this._useCordovaTaps) {
+      this.input.enabled = false;
+      this.button_play.disableInteractive();
+    } else {
+      this.button_play.setInteractive();
+      this.button_play.on('pointerover', function () {
+        this.button_play.setTexture('button_play_hover_image');
+        this.sounds.button_over.play();
+      }, this);
+      this.button_play.on('pointerout', function () {
+        this.setTexture('button_play_image');
+      });
+      this.button_play.on('pointerdown', function () {
+        this.button_play.setTexture('button_play_down_image');
+        this.sounds.button_down.play();
+      }, this);
+      this.button_play.on('pointerup', function () {
+        this.button_play.setTexture('button_play_image');
+        this.startMainGame();
+      }, this);
+    }
+
+    this._onMenuResume = () => {
+      this._setMenuUiVisible(true);
+      if (this._useCordovaTaps) {
+        this.refreshCordovaTaps();
+        refreshCordovaInputAfterOverlay(this.game);
+      }
+    };
+    this.events.on('resume', this._onMenuResume, this);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.events.off('resume', this._onMenuResume, this);
+      this._startingGame = false;
     });
-    this.button_play.on('pointerdown', function () {
-      this.button_play.setTexture('button_play_down_image');
-      this.sounds.button_down.play();
-    }, this);
-    this.button_play.on('pointerup', function () {
-      this.button_play.setTexture('button_play_image');
-      this.scene.start('MainScene');
-    }, this);
 
-    this.scene.setActive(false, 'MobileControls'); // Hide mobile controls.
+    this.scene.stop('MobileControls');
 
-    // Add close button image.
-    this.closeButton = this.add.sprite(
-      this.game.config.width * 0.875,
-      this.game.config.height * 0.065,
-      'gui',
-      'blue_button07.png'
-    );
-    this.closeButtonIcon = this.add.sprite(
-      this.game.config.width * 0.875,
-      this.game.config.height * 0.065,
-      'uiicons',
-      'cross.png'
-    );
+    // Hide the close button on iOS (incl. iPad iOS 13+, see "maxTouchPoints" part) in main menu.
+    if (!/(iPad|iPhone|iPod)/g.test(navigator.userAgent) && !navigator.maxTouchPoints) {
+      // Add close button image.
+      this.closeButton = this.add.sprite(
+        this.game.config.width * 0.875,
+        this.game.config.height * 0.065,
+        'gui',
+        'blue_button07.png'
+      );
+      this.closeButtonIcon = this.add.sprite(
+        this.game.config.width * 0.875,
+        this.game.config.height * 0.065,
+        'uiicons',
+        'cross.png'
+      );
+    }
 
     // Add invite friends button image.
     this.inviteFriendsButton = this.add.sprite(
@@ -201,16 +263,108 @@ export default class MainMenuScene extends Phaser.Scene {
       "cart.png"
     );
 
-    // Scale buttons creating the MainMenuScene.
-    this.menuButtons.push(this.closeButton, this.closeButtonIcon, this.inviteFriendsButton, this.inviteFriendsButtonIcon, this.loginButton, this.loginButtonIcon, this.shareButton, this.shareButtonIcon, this.shopButton, this.shopButtonIcon);
-    this.menuButtons.forEach(button => button.setScale(scalePercX, scalePercY));
+    this.menuButtons.push(
+      this.inviteFriendsButton,
+      this.inviteFriendsButtonIcon,
+      this.loginButton,
+      this.loginButtonIcon,
+      this.shareButton,
+      this.shareButtonIcon,
+      this.shopButton,
+      this.shopButtonIcon
+    );
+    if (this.closeButton) {
+      this.menuButtons.push(this.closeButton, this.closeButtonIcon);
+    }
+    this.menuButtons.forEach(button => {
+      if (button) {
+        button.setScale(scalePercX, scalePercY);
+      }
+    });
 
-    // Add pointer events with its appropriate textures, and audios.
-    this.addPointerEvents(this.closeButton, "gui", "blue_button07.png", "blue_button08.png", "blue_button09.png", "blue_button10.png", this.onCloseButtonDown.bind(this))
-    this.addPointerEvents(this.inviteFriendsButton, "gui", "blue_button07.png", "blue_button08.png", "blue_button09.png", "blue_button10.png", this.onInviteFriendsButtonDown.bind(this))
-    this.addPointerEvents(this.loginButton, "gui", "blue_button07.png", "blue_button08.png", "blue_button09.png", "blue_button10.png", this.onLoginButtonDown.bind(this))
+    const iconSprites = [
+      this.inviteFriendsButtonIcon,
+      this.loginButtonIcon,
+      this.shareButtonIcon,
+      this.shopButtonIcon,
+      this.closeButtonIcon,
+    ];
+    iconSprites.forEach((icon) => {
+      if (icon) {
+        icon.setDepth(2);
+      }
+    });
+
+    if (this.closeButton) {
+      this.addPointerEvents(this.closeButton, "gui", "blue_button07.png", "blue_button08.png", "blue_button09.png", "blue_button10.png", this.onCloseButtonDown.bind(this));
+    }
+    this.addPointerEvents(this.inviteFriendsButton, "gui", "blue_button07.png", "blue_button08.png", "blue_button09.png", "blue_button10.png", this.onInviteFriendsButtonDown.bind(this));
+    this.addPointerEvents(this.loginButton, "gui", "blue_button07.png", "blue_button08.png", "blue_button09.png", "blue_button10.png", this.onLoginButtonDown.bind(this));
     this.addPointerEvents(this.shareButton, "gui", "blue_button07.png", "blue_button08.png", "blue_button09.png", "blue_button10.png", this.onShareButtonDown.bind(this));
     this.addPointerEvents(this.shopButton, "gui", "blue_button07.png", "blue_button08.png", "blue_button09.png", "blue_button10.png", this.onShopButtonDown.bind(this));
+
+    this._setMenuUiVisible(true);
+
+    if (this._useCordovaTaps) {
+      this.bindMenuCordovaTaps();
+    }
+
+  }
+
+  bindMenuCordovaTaps() {
+    if (!this._useCordovaTaps) {
+      return;
+    }
+
+    const gameW = this.game.config.width;
+    const gameH = this.game.config.height;
+
+    bindCordovaSceneTaps(this, [
+      {
+        sprite: this.inviteFriendsButton,
+        pad: 16,
+        callback: this.onInviteFriendsButtonDown.bind(this),
+      },
+      {
+        sprite: this.loginButton,
+        pad: 16,
+        callback: this.onLoginButtonDown.bind(this),
+      },
+      {
+        sprite: this.shareButton,
+        pad: 16,
+        callback: this.onShareButtonDown.bind(this),
+      },
+      {
+        sprite: this.shopButton,
+        pad: 16,
+        callback: this.onShopButtonDown.bind(this),
+      },
+      {
+        region: {
+          x: gameW * 0.5,
+          y: gameH * 0.5,
+          width: gameW * 0.55,
+          height: Math.max(110, gameH * 0.22),
+        },
+        pad: 8,
+        callback: () => this.tapPlay(),
+      },
+      {
+        sprite: this.button_play,
+        pad: 20,
+        callback: () => this.tapPlay(),
+      },
+    ]);
+  }
+
+  refreshCordovaTaps() {
+    this._startingGame = false;
+    this.bindMenuCordovaTaps();
+  }
+
+  tapPlay() {
+    this.startMainGame();
   }
 
   /**
@@ -219,7 +373,11 @@ export default class MainMenuScene extends Phaser.Scene {
    * @returns {void}
    */
   addPointerEvents(obj, texture, overframe, outframe, downframe, upframe, callback) {
-    obj.setInteractive(); // Set button play image to be interactive.
+    if (!obj || this._useCordovaTaps) {
+      return;
+    }
+    obj.setDepth(1);
+    obj.setInteractive();
 
     obj.on('pointerover', function () {
       obj.setTexture(texture, overframe);
@@ -327,8 +485,72 @@ export default class MainMenuScene extends Phaser.Scene {
    * @function onShopButtonDown
    * @returns {void}
    */
+  /**
+   * @description Hide or show main menu visuals (shop overlays the menu).
+   */
+  _setMenuUiVisible(visible = true) {
+    this.children.each((child) => {
+      child.visible = visible;
+    });
+  }
+
+  /**
+   * @description Leave menu and start gameplay; tear down shop if it was open.
+   */
+  startMainGame() {
+    if (this._startingGame) {
+      return;
+    }
+    this._startingGame = true;
+
+    try {
+      if (this.sounds && this.sounds.button_down) {
+        this.sounds.button_down.play();
+      }
+    } catch (soundError) {
+      // iOS WebView may block audio during scene transitions.
+    }
+
+    if (this.button_play) {
+      this.button_play.setTexture('button_play_image');
+    }
+    this._setMenuUiVisible(true);
+
+    const scenes = this.scene;
+    const beginPlay = () => {
+      scenes.stop('ShopScene');
+      scenes.stop('MobileControls');
+      scenes.stop('GameOverScene');
+      scenes.stop('MainScene');
+      if (scenes.isPaused('MainMenuScene')) {
+        scenes.resume('MainMenuScene');
+      }
+      scenes.start('MainScene');
+    };
+
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(beginPlay);
+    } else {
+      beginPlay();
+    }
+  }
+
   onShopButtonDown() {
-    this.scene.start('ShopScene');
+    this._setMenuUiVisible(false);
+    this.scene.pause();
+
+    if (this.scene.isSleeping('ShopScene')) {
+      this.scene.wake('ShopScene');
+      this.scene.bringToTop('ShopScene');
+      refreshCordovaInputAfterOverlay(this.game);
+      return;
+    }
+
+    if (!this.scene.isActive('ShopScene')) {
+      this.scene.launch('ShopScene');
+    }
+    this.scene.bringToTop('ShopScene');
+    refreshCordovaInputAfterOverlay(this.game);
   }
 
   /**

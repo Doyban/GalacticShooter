@@ -48,9 +48,12 @@
     "cordova-plugin-purchase": {
       "PACKAGE_NAME": "com.doyban.galacticshooter"
     },
+    "@ahovakimyan/cordova-plugin-wkwebviewxhrfix": {
+      "PACKAGE_NAME": "com.doyban.galacticshooter"
+    },
     "admob-plus-cordova": {
       "APP_ID_ANDROID": "ca-app-pub-4865595196880143~1383322409",
-      "PLAY_SERVICES_VERSION": "23.0.0",
+      "PLAY_SERVICES_VERSION": "20.6.0",
       "PACKAGE_NAME": "com.doyban.galacticshooter"
     }
   },

@@ -1,13 +1,15 @@
 {
   "name": "GalacticShooter",
-  "version": "1.0.8",
+  "version": "1.0.11",
   "description": "Minimalistic Galactic Shooting Game",
   "private": true,
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "webpack",
     "dev": "webpack --hot",
-    "watch": "webpack --watch"
+    "watch": "webpack --watch",
+    "start:browser": "NODE_OPTIONS=--openssl-legacy-provider webpack",
+    "build:cordova": "NODE_OPTIONS=--openssl-legacy-provider node scripts/build-cordova-www.js"
   },
   "author": "Doyban",
   "dependencies": {

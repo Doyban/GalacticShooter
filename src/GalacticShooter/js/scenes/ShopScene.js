@@ -2,6 +2,12 @@ import Phaser from "phaser";
 import ScrollingBackground from "../prefabs/ScrollingBackground";
 import { scalePercX, scalePercY } from "../game";
 import { ShopItem } from "../prefabs/ShopItem";
+import {
+  bindCordovaSceneTaps,
+  isCordovaTouchDevice,
+  refreshCordovaInputAfterOverlay,
+} from "../cordovaInput";
+import { initScoreMultiplierStore } from "../shopIap";
 
 /**
  * @class
@@ -22,9 +28,72 @@ export class ShopScene extends Phaser.Scene {
    * @description Create and show all the game objects of the popup.
    */
   create() {
+    this._closing = false;
+
+    this.shopBackdrop = this.add
+      .rectangle(
+        this.game.config.width * 0.5,
+        this.game.config.height * 0.5,
+        this.game.config.width,
+        this.game.config.height,
+        0x000000
+      )
+      .setDepth(-100);
+
     this.createBackground();
     this.createCloseButton();
+    this._useCordovaTaps = isCordovaTouchDevice();
+    if (this._useCordovaTaps) {
+      this.input.enabled = false;
+    }
+
     this.createShopItems();
+    this.show(true);
+    this.bindShopCordovaTaps();
+
+    this.events.on("wake", this._onShopWake, this);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.events.off("wake", this._onShopWake, this);
+    });
+  }
+
+  /**
+   * @function _onShopWake
+   * @description Reset shop UI when reopened without recreating the scene.
+   */
+  _onShopWake() {
+    this._closing = false;
+    this.show(true);
+    this.bindShopCordovaTaps();
+    refreshCordovaInputAfterOverlay(this.game);
+  }
+
+  bindShopCordovaTaps() {
+    if (!this._useCordovaTaps) {
+      return;
+    }
+
+    const entries = [
+      {
+        sprite: this.closeButton,
+        pad: 16,
+        callback: () => this._onCloseButton(),
+      },
+    ];
+
+    for (let i = 0; i < this.backgroundLayers.length; i += 1) {
+      const layer = this.backgroundLayers[i];
+      if (layer instanceof ShopItem && layer.background) {
+        const item = layer;
+        entries.push({
+          sprite: item.background,
+          pad: 12,
+          callback: () => item.onItemClicked(),
+        });
+      }
+    }
+
+    bindCordovaSceneTaps(this, entries);
   }
 
   /**
@@ -59,6 +128,8 @@ export class ShopScene extends Phaser.Scene {
       'uiicons',
       'cross.png'
     );
+    this.closeButton.setDepth(1);
+    this.closeButtonIcon.setDepth(2);
     this.closeButton.setInteractive();
     this.closeButton.on("pointerup", this._onCloseButton, this);
 
@@ -79,19 +150,22 @@ export class ShopScene extends Phaser.Scene {
 
     // Add ShopItems to the backgroundLayers array.
     for (let i = 0; i < count; i++) {
-      this.backgroundLayers.push(new ShopItem(this, { x: (this.game.config.width * 0.5) + positions[i][0] * scalePercX, y: (this.game.config.height * 0.5) + positions[i][1] * scalePercY }, mulitpliers[i]));
+      this.backgroundLayers.push(
+        new ShopItem(
+          this,
+          {
+            x: this.game.config.width * 0.5 + positions[i][0] * scalePercX,
+            y: this.game.config.height * 0.5 + positions[i][1] * scalePercY,
+          },
+          mulitpliers[i]
+        )
+      );
     }
 
-    // Prepare products for In App Purchases (IAP's).
-    const store = CdvPurchase.store;
-    const { ProductType, Platform } = CdvPurchase;
-
-    for (const i in this.mulitpliers) {
-      store.register({
-        id: `scorex${this.mulitpliers[i]}`, // Android requires just ID, but iOS full .com.doyban.myApp.scorexA path.
-        platform: Platform.GOOGLE_PLAY,
-        type: ProductType.CONSUMABLE,
-      });
+    try {
+      initScoreMultiplierStore(mulitpliers);
+    } catch (error) {
+      console.warn("Shop IAP registration skipped:", error);
     }
   }
 
@@ -101,13 +175,20 @@ export class ShopScene extends Phaser.Scene {
    * @param {boolean} [flag=false] - flag to show/close the popup.
    */
   show(flag = false) {
-    // Make elements visible, depending by the flag.
+    if (this.shopBackdrop) {
+      this.shopBackdrop.visible = flag;
+    }
+    if (this.closeButton) {
+      this.closeButton.visible = flag;
+    }
+    if (this.closeButtonIcon) {
+      this.closeButtonIcon.visible = flag;
+    }
+
     for (let i = 0; i < this.backgroundLayers.length; i++) {
       const backgroundLayer = this.backgroundLayers[i];
       if (backgroundLayer instanceof ShopItem) {
         backgroundLayer.show(flag);
-      } else {
-        backgroundLayer.visible = flag;
       }
     }
   }
@@ -117,6 +198,20 @@ export class ShopScene extends Phaser.Scene {
   * @description Listen on input down of close button and perform necessary actions if it occurs.
   */
   _onCloseButton() {
-    this.scene.start('MainMenuScene');
+    if (this._closing) {
+      return;
+    }
+    this._closing = true;
+    this.show(false);
+    this.scene.sleep();
+    this.scene.resume("MainMenuScene");
+    const menu = this.scene.get("MainMenuScene");
+    if (menu) {
+      menu._setMenuUiVisible(true);
+      if (typeof menu.refreshCordovaTaps === "function") {
+        menu.refreshCordovaTaps();
+      }
+    }
+    refreshCordovaInputAfterOverlay(this.game);
   }
 }

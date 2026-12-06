@@ -17,15 +17,9 @@
  under the License.
  */
 
-//
-//  MainViewController.h
-//  GalacticShooter
-//
-//  Created by ___FULLUSERNAME___ on ___DATE___.
-//  Copyright ___ORGANIZATIONNAME___ ___YEAR___. All rights reserved.
-//
-
 #import "MainViewController.h"
+#import <Cordova/CDVPlugin.h>
+#import <WebKit/WebKit.h>
 
 @implementation MainViewController
 
@@ -33,10 +27,6 @@
 {
     self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
     if (self) {
-        // Uncomment to override the CDVCommandDelegateImpl used
-        // _commandDelegate = [[MainCommandDelegate alloc] initWithViewController:self];
-        // Uncomment to override the CDVCommandQueue used
-        // _commandQueue = [[MainCommandQueue alloc] initWithViewController:self];
     }
     return self;
 }
@@ -45,47 +35,141 @@
 {
     self = [super init];
     if (self) {
-        // Uncomment to override the CDVCommandDelegateImpl used
-        // _commandDelegate = [[MainCommandDelegate alloc] initWithViewController:self];
-        // Uncomment to override the CDVCommandQueue used
-        // _commandQueue = [[MainCommandQueue alloc] initWithViewController:self];
     }
     return self;
 }
 
 - (void)didReceiveMemoryWarning
 {
-    // Releases the view if it doesn't have a superview.
     [super didReceiveMemoryWarning];
-
-    // Release any cached data, images, etc that aren't in use.
 }
 
 #pragma mark View lifecycle
 
-- (void)viewWillAppear:(BOOL)animated
-{
-    // View defaults to full size.  If you want to customize the view's size, or its subviews (e.g. webView),
-    // you can do so here.
-
-    [super viewWillAppear:animated];
-}
-
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    [self.launchView setAlpha:1];
+
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(onWebContentReady)
+                                                 name:CDVPageDidLoadNotification
+                                               object:nil];
+}
+
+- (void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self name:CDVPageDidLoadNotification object:nil];
+}
+
+- (void)viewWillAppear:(BOOL)animated
+{
+    [super viewWillAppear:animated];
+}
+
+- (void)viewDidAppear:(BOOL)animated
+{
+    [super viewDidAppear:animated];
+    [self configureWebViewForGameInput];
+    [self dismissBlockingOverlay];
+    [self scheduleOverlayDismissalRetries];
+}
+
+- (void)viewDidLayoutSubviews
+{
+    [super viewDidLayoutSubviews];
+    [self configureWebViewForGameInput];
+}
+
+- (void)scheduleOverlayDismissalRetries
+{
+    __weak MainViewController* weakSelf = self;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.15 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        [weakSelf dismissBlockingOverlay];
+    });
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        [weakSelf dismissBlockingOverlay];
+    });
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        [weakSelf dismissBlockingOverlay];
+    });
+}
+
+- (void)onWebContentReady
+{
+    if (self.webView) {
+        self.webView.hidden = NO;
+    }
+    [self configureWebViewForGameInput];
+    [self dismissBlockingOverlay];
+    [self scheduleOverlayDismissalRetries];
+}
+
+- (void)configureWebViewForGameInput
+{
+    UIView* engineView = self.webView ?: self.webViewEngine.engineWebView;
+    if (!engineView) {
+        return;
+    }
+
+    engineView.userInteractionEnabled = YES;
+    engineView.multipleTouchEnabled = YES;
+    engineView.exclusiveTouch = NO;
+    [self.view bringSubviewToFront:engineView];
+
+    if ([engineView isKindOfClass:[WKWebView class]]) {
+        WKWebView* wk = (WKWebView*)engineView;
+        wk.opaque = NO;
+        wk.scrollView.scrollEnabled = NO;
+        wk.scrollView.bounces = NO;
+        wk.scrollView.alwaysBounceVertical = NO;
+        wk.scrollView.alwaysBounceHorizontal = NO;
+        wk.scrollView.delaysContentTouches = NO;
+        wk.scrollView.canCancelContentTouches = NO;
+        if (@available(iOS 11.0, *)) {
+            wk.scrollView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
+        }
+    }
+
+    if (self.launchView) {
+        self.launchView.userInteractionEnabled = NO;
+        self.launchView.hidden = YES;
+    }
+}
+
+- (void)dismissBlockingOverlay
+{
+    if (self.launchView) {
+        self.launchView.userInteractionEnabled = NO;
+        self.launchView.hidden = YES;
+        self.launchView.alpha = 0;
+        [self.launchView removeFromSuperview];
+    }
+
+    [self configureWebViewForGameInput];
+}
+
+- (void)showLaunchScreen:(BOOL)visible
+{
+    if (visible) {
+        [super showLaunchScreen:visible];
+        if (self.launchView) {
+            self.launchView.hidden = NO;
+            self.launchView.userInteractionEnabled = YES;
+        }
+        return;
+    }
+
+    [self dismissBlockingOverlay];
+}
+
+- (BOOL)prefersStatusBarHidden
+{
+    return YES;
 }
 
 @end
 
 @implementation MainCommandDelegate
-
-/* To override the methods, uncomment the line in the init function(s)
-   in MainViewController.m
- */
-
-#pragma mark CDVCommandDelegate implementation
 
 - (id)getCommandInstance:(NSString*)className
 {
@@ -101,9 +185,6 @@
 
 @implementation MainCommandQueue
 
-/* To override, uncomment the line in the init function(s)
-   in MainViewController.m
- */
 - (BOOL)execute:(CDVInvokedUrlCommand*)command
 {
     return [super execute:command];

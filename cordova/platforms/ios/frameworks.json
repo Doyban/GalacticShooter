@@ -3,5 +3,6 @@
     "MessageUI.framework": 1,
     "SafariServices.framework": 2,
     "StoreKit.framework": 1,
+    "WebKit.framework": 1,
     "AppTrackingTransparency.framework": 1
 }

@@ -28,6 +28,19 @@ export default class MainScene extends Phaser.Scene {
    * @returns {void}
    */
   preload() {
+    const assetsReady =
+      this.textures.exists('player_image') &&
+      this.textures.exists('explosion_spritesheet') &&
+      this.textures.exists('enemy_ufo_image') &&
+      this.cache.bitmapFont.exists('space_font') &&
+      this.cache.audio.exists('background_audio');
+
+    if (assetsReady) {
+      localStorage.scoreRate = localStorage.scoreRate || 1;
+      localStorage.score = 0;
+      return;
+    }
+
     // Load sounds.
     this.load.audio('explode1_audio', [
       'assets/audio/explosion1.ogg',
@@ -57,6 +70,9 @@ export default class MainScene extends Phaser.Scene {
       'assets/audio/galactic_background.ogg',
       'assets/audio/galactic_background.mp3'
     ]);
+
+    this.load.image('background1_image', 'assets/images/background1.png');
+    this.load.image('background2_image', 'assets/images/background2.png');
 
     // Load images.
     this.load.image('enemy_rocket_image', 'assets/images/enemy_rocket.png');
@@ -90,6 +106,14 @@ export default class MainScene extends Phaser.Scene {
    * @returns {void}
    */
   create() {
+    if (this.sound && this.sound.locked) {
+      this.input.once('pointerdown', () => {
+        if (this.sound && this.sound.locked) {
+          this.sound.unlock();
+        }
+      });
+    }
+
     this.device = this.game.device; // Detect device and get its features.
 
     this.is_reviving = false; // Set player reviving state to false by default.
@@ -149,7 +173,11 @@ export default class MainScene extends Phaser.Scene {
       })
     };
 
-    this.sounds.background.play(); // Play background sound.
+    try {
+      this.sounds.background.play();
+    } catch (audioError) {
+      console.warn('Background audio skipped:', audioError);
+    }
 
     // Add scrolling background to the main scene.
     this.backgrounds = [];
@@ -160,13 +188,21 @@ export default class MainScene extends Phaser.Scene {
       this.backgrounds.push(bg);
     }
 
-    // Create animations.
-    this.anims.create({
-      key: 'explosion_spritesheet',
-      frames: this.anims.generateFrameNumbers('explosion_spritesheet'),
-      frameRate: 20,
-      repeat: 0
-    });
+    if (!this.anims.exists('explosion_spritesheet')) {
+      this.anims.create({
+        key: 'explosion_spritesheet',
+        frames: this.anims.generateFrameNumbers('explosion_spritesheet'),
+        frameRate: 20,
+        repeat: 0,
+      });
+    }
+
+    this.physics.world.setBounds(
+      0,
+      0,
+      this.game.config.width,
+      this.game.config.height
+    );
 
     // Create instance of a player.
     this.player = new Player(
@@ -182,7 +218,7 @@ export default class MainScene extends Phaser.Scene {
     this.keyA = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.A);
     this.keyD = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.D);
     this.keySpace = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
-    this.pointer = game.input.activePointer;
+    this.pointer = this.input.activePointer;
 
     // Create groups to hold entities.
     this.enemies = this.add.group();
@@ -192,7 +228,7 @@ export default class MainScene extends Phaser.Scene {
     this.gui = new GUI(this, this.ui_group);
 
     // Spawn enemies.
-    this.time.addEvent({
+    this.enemy_spawn_event = this.time.addEvent({
       delay: this.current_complexity.delay, // Set up a spawn delay.
       // Pick one of 3 enemies type.
       callback: () => {
@@ -246,57 +282,166 @@ export default class MainScene extends Phaser.Scene {
       loop: true // Repeat spawning enemies.
     });
 
-    // Add collision check between player laser, and enemies.
-    this.physics.add.collider(
+    this.physics.add.overlap(
       this.player_lasers,
       this.enemies,
-      // Once player laser will hit enemy destroy both of these objects.
-      function (laser_player, enemy) {
-        // Check if enemy exists.
-        if (enemy) {
-          // Check if enemy is still shooting.
-          if (enemy.gameOver !== undefined) {
-            enemy.gameOver(); // Enemy is still shooting, so kill its shooting.
-          }
-          // Enemy, and player laser are still alive, then kill enemy by performing explosion effect, and destroy player laser.
-          enemy.performExplosion(true, false);
-          laser_player.scene.gui.setScore(enemy.score);
-          laser_player.destroy();
-        }
-      });
+      this.onPlayerLaserHitEnemy,
+      this.canLaserHitEnemy,
+      this
+    );
 
-    // Add collider between players, and enemies.
     this.physics.add.overlap(
       this.player,
       this.enemies,
-      function (player, enemy) {
-        // Check if player, and enemy is alive.
-        if (!player.getData('is_dead') && !enemy.getData('is_dead') && !this.is_reviving) {
-          // Player, and enemy are still alive, then kill player shooting, and kill enemy by performing explosion effect on their collision.
-          this.is_reviving = true;
-          player.reduceHealth(-10);
-          enemy.performExplosion(true, false);
-        }
-      },
-      null, this);
+      this.onPlayerHitEnemy,
+      this.canPlayerHitEnemy,
+      this
+    );
 
-    // Add collider between player, and enemy lasers.
     this.physics.add.overlap(
       this.player,
       this.enemy_lasers,
-      // Check if player, and enemy laser is alive.
-      function (player, laser) {
-        if (!player.getData('is_dead') && !laser.getData('is_dead') && !this.is_reviving) {
-          // Player, and enemy are still alive, then kill player shooting, and destroy enemy laser.
+      (a, b) => {
+        const player = a.getData && a.getData('type') === 'Player' ? a : b;
+        const laser = player === a ? b : a;
+        if (
+          !player.getData('is_dead') &&
+          !laser.getData('is_dead') &&
+          !this.is_reviving &&
+          !player.getData('hit_flash')
+        ) {
           this.is_reviving = true;
-          player.reduceHealth(-10);
+          this.count = 0;
+          player.reduceHealth();
           laser.destroy();
         }
-      }, null, this);
-    // For not desktop devices use mobile controls.
-    if (!this.device['os']['desktop']) {
-      this.scene.launch('MobileControls');
+      },
+      null,
+      this
+    );
+    const useMobileControls =
+      !this.device.os.desktop || navigator.maxTouchPoints > 0;
+    if (useMobileControls) {
+      this.time.delayedCall(0, () => {
+        if (!this.scene.isActive('MobileControls')) {
+          this.scene.launch('MobileControls');
+        }
+        this.scene.setActive(true, 'MobileControls');
+      });
     }
+  }
+
+  onPlayerDeath() {
+    this.is_reviving = false;
+    this.count = 0;
+
+    if (this.enemy_spawn_event) {
+      this.enemy_spawn_event.remove(false);
+      this.enemy_spawn_event = null;
+    }
+  }
+
+  resolveLaserEnemyPair(a, b) {
+    const aType = a.getData && a.getData('type');
+    const bType = b.getData && b.getData('type');
+
+    if (aType) {
+      return { laser: b, enemy: a };
+    }
+    if (bType) {
+      return { laser: a, enemy: b };
+    }
+    return { laser: null, enemy: null };
+  }
+
+  resolvePlayerEnemyPair(a, b) {
+    const aType = a.getData && a.getData('type');
+    const bType = b.getData && b.getData('type');
+
+    if (aType === 'Player') {
+      return { player: a, enemy: b };
+    }
+    if (bType === 'Player') {
+      return { player: b, enemy: a };
+    }
+    if (aType) {
+      return { player: b, enemy: a };
+    }
+    if (bType) {
+      return { player: a, enemy: b };
+    }
+    return { player: null, enemy: null };
+  }
+
+  canPlayerHitEnemy(a, b) {
+    const { player, enemy } = this.resolvePlayerEnemyPair(a, b);
+    return !!(
+      player &&
+      enemy &&
+      player.active &&
+      enemy.active &&
+      !player.getData('is_dead') &&
+      !enemy.getData('is_dead') &&
+      !this.is_reviving &&
+      !player.getData('hit_flash')
+    );
+  }
+
+  onPlayerHitEnemy(a, b) {
+    const { player, enemy } = this.resolvePlayerEnemyPair(a, b);
+    if (!player || !enemy || this.is_reviving) {
+      return;
+    }
+
+    this.is_reviving = true;
+    this.count = 0;
+
+    if (typeof enemy.gameOver === 'function') {
+      enemy.gameOver();
+    }
+
+    const dx = enemy.x - player.x;
+    const dy = enemy.y - player.y;
+    const len = Math.sqrt(dx * dx + dy * dy) || 1;
+    enemy.x += (dx / len) * 24;
+    enemy.y += (dy / len) * 24;
+
+    if (enemy.body) {
+      enemy.body.enable = false;
+    }
+
+    enemy.performExplosion(true, false);
+    player.reduceHealth();
+  }
+
+  canLaserHitEnemy(a, b) {
+    const { laser, enemy } = this.resolveLaserEnemyPair(a, b);
+    return !!(
+      laser &&
+      enemy &&
+      laser.active &&
+      enemy.active &&
+      !enemy.getData('is_dead')
+    );
+  }
+
+  onPlayerLaserHitEnemy(a, b) {
+    const { laser, enemy } = this.resolveLaserEnemyPair(a, b);
+    if (!laser || !enemy || enemy.getData('is_dead')) {
+      return;
+    }
+
+    if (typeof enemy.gameOver === 'function') {
+      enemy.gameOver();
+    }
+
+    if (enemy.body) {
+      enemy.body.enable = false;
+    }
+
+    enemy.performExplosion(true, false);
+    this.gui.setScore(enemy.score);
+    laser.destroy();
   }
 
   /**
@@ -326,7 +471,7 @@ export default class MainScene extends Phaser.Scene {
    */
   update() {
     // Reviving time for the player after a hit.
-    if (this.is_reviving) {
+    if (this.is_reviving && !this.player.getData('is_dead')) {
       // Check if required time passed to revive the player.
       if (this.count === 180) {
         // Enough time passed, revive the player.
@@ -342,17 +487,24 @@ export default class MainScene extends Phaser.Scene {
 
     // Check if player is alive, otherwise player could still move after his dead.
     if (!this.player.getData('is_dead')) {
+      const useMobileControls =
+        !this.device.os.desktop || navigator.maxTouchPoints > 0;
+
+      if (!useMobileControls && this.player.body) {
+        this.player.body.setVelocity(0, 0);
+      }
+
       this.player.update(); // Get all updates about player needed to check all the time.
 
       // According to which key has been pressed make appropriate movement. Moving up/down, and left/right has to be with if/else if, otherwise player won't move.
-      if (this.keyW.isDown) {
+      if (!useMobileControls && this.keyW.isDown) {
         this.player.moveUp();
-      } else if (this.keyS.isDown) {
+      } else if (!useMobileControls && this.keyS.isDown) {
         this.player.moveDown();
       }
-      if (this.keyA.isDown) {
+      if (!useMobileControls && this.keyA.isDown) {
         this.player.moveLeft();
-      } else if (this.keyD.isDown) {
+      } else if (!useMobileControls && this.keyD.isDown) {
         this.player.moveRight();
       }
 

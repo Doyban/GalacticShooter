@@ -146,7 +146,7 @@
             },
             {
               "xml": "<meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"ca-app-pub-4865595196880143~1383322409\" />",
-              "count": 6
+              "count": 7
             },
             {
               "xml": "<activity android:configChanges=\"keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize\" android:excludeFromRecents=\"true\" android:name=\"com.google.android.gms.ads.AdActivity\" android:noHistory=\"true\" />",
@@ -154,18 +154,6 @@
             },
             {
               "xml": "<meta-data android:name=\"com.google.android.gms.ads.DELAY_APP_MEASUREMENT_INIT\" android:value=\"true\" />",
-              "count": 1
-            },
-            {
-              "xml": "<meta-data android:name=\"com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION\" android:value=\"true\" />",
-              "count": 1
-            },
-            {
-              "xml": "<meta-data android:name=\"com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING\" android:value=\"true\" />",
-              "count": 1
-            },
-            {
-              "xml": "<meta-data android:name=\"com.google.android.gms.ads.flag.INTEGRATION_MANAGER\" android:value=\"webview\" />",
               "count": 1
             }
           ],
@@ -244,9 +232,12 @@
     "cordova-plugin-purchase": {
       "PACKAGE_NAME": "com.doyban.galacticshooter"
     },
+    "@ahovakimyan/cordova-plugin-wkwebviewxhrfix": {
+      "PACKAGE_NAME": "com.doyban.galacticshooter"
+    },
     "admob-plus-cordova": {
       "APP_ID_ANDROID": "ca-app-pub-4865595196880143~1383322409",
-      "PLAY_SERVICES_VERSION": "23.0.0",
+      "PLAY_SERVICES_VERSION": "20.6.0",
       "PACKAGE_NAME": "com.doyban.galacticshooter"
     }
   },
@@ -351,6 +342,7 @@
     "cordova-universal-links-plugin": "1.2.1",
     "cordova-plugin-safariviewcontroller": "2.0.0",
     "cordova-plugin-purchase": "13.11.1",
-    "admob-plus-cordova": "2.0.0-alpha.18"
+    "@ahovakimyan/cordova-plugin-wkwebviewxhrfix": "1.0.2",
+    "admob-plus-cordova": "1.28.0"
   }
 }

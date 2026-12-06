@@ -27,18 +27,21 @@ export default class ScrollingBackground {
    */
   createMovableBackground() {
     // Create 3 backgrounds to give an illusion that they're moving, but it's just a continuous flow.
+    const gameW = this.scene.game.config.width;
+    const gameH = this.scene.game.config.height;
+
     for (let i = 0; i < 3; i++) {
-      // Set up layer.
-      let layer = this.scene.add.sprite(0, 0, this.key);
+      let layer = this.scene.add.sprite(gameW * 0.5, 0, this.key);
+      layer.setOrigin(0.5, 0);
       layer.y = (layer.displayHeight * i);
 
-      // Set up properties of movable background.
       let flipX = Phaser.Math.Between(0, 6) > 2 ? -1 : 1;
       let flipY = Phaser.Math.Between(0, 6) > 2 ? -1 : 1;
+      const cover = Math.max(gameW / layer.width, gameH / layer.height);
       if (this.scene.game.device.os.desktop) {
-        layer.setScale(flipX * 2, flipY * 2);
+        layer.setScale(flipX * cover * 0.55, flipY * cover * 0.55);
       } else {
-        layer.setScale(flipX * 4, flipY * 2);
+        layer.setScale(flipX * cover * 1.1, flipY * cover * 1.1);
       }
       layer.setDepth(-5 - i);
 
