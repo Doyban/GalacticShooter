@@ -5,7 +5,7 @@ import { ShopItem } from "../prefabs/ShopItem";
 import {
   bindCordovaSceneTaps,
   isCordovaTouchDevice,
-  refreshCordovaInputAfterOverlay,
+  scheduleCordovaInputRecovery,
 } from "../cordovaInput";
 import { initScoreMultiplierStore } from "../shopIap";
 
@@ -64,8 +64,9 @@ export class ShopScene extends Phaser.Scene {
   _onShopWake() {
     this._closing = false;
     this.show(true);
+    this.scene.bringToTop("ShopScene");
     this.bindShopCordovaTaps();
-    refreshCordovaInputAfterOverlay(this.game);
+    scheduleCordovaInputRecovery(this.game);
   }
 
   bindShopCordovaTaps() {
@@ -203,15 +204,16 @@ export class ShopScene extends Phaser.Scene {
     }
     this._closing = true;
     this.show(false);
-    this.scene.sleep();
-    this.scene.resume("MainMenuScene");
-    const menu = this.scene.get("MainMenuScene");
-    if (menu) {
-      menu._setMenuUiVisible(true);
-      if (typeof menu.refreshCordovaTaps === "function") {
-        menu.refreshCordovaTaps();
-      }
+    const sm = this.scene;
+    sm.sleep();
+    sm.resume("MainMenuScene");
+    sm.bringToTop("MainMenuScene");
+    const menu = sm.get("MainMenuScene");
+    if (menu && typeof menu.ensureMenuForegroundInput === "function") {
+      menu.ensureMenuForegroundInput();
+    } else if (menu && typeof menu.refreshCordovaTaps === "function") {
+      menu.refreshCordovaTaps();
     }
-    refreshCordovaInputAfterOverlay(this.game);
+    scheduleCordovaInputRecovery(this.game);
   }
 }

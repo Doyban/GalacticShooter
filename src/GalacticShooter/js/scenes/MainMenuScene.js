@@ -5,7 +5,7 @@ import { scalePercX, scalePercY } from '../game';
 import {
   bindCordovaSceneTaps,
   isCordovaTouchDevice,
-  refreshCordovaInputAfterOverlay,
+  scheduleCordovaInputRecovery,
 } from '../cordovaInput';
 
 /**
@@ -175,16 +175,12 @@ export default class MainMenuScene extends Phaser.Scene {
       }, this);
     }
 
-    this._onMenuResume = () => {
-      this._setMenuUiVisible(true);
-      if (this._useCordovaTaps) {
-        this.refreshCordovaTaps();
-        refreshCordovaInputAfterOverlay(this.game);
-      }
-    };
+    this._onMenuResume = () => this.ensureMenuForegroundInput();
     this.events.on('resume', this._onMenuResume, this);
+    this.events.on('wake', this._onMenuResume, this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.events.off('resume', this._onMenuResume, this);
+      this.events.off('wake', this._onMenuResume, this);
       this._startingGame = false;
     });
 
@@ -309,6 +305,7 @@ export default class MainMenuScene extends Phaser.Scene {
       this.bindMenuCordovaTaps();
     }
 
+    this.ensureMenuForegroundInput();
   }
 
   bindMenuCordovaTaps() {
@@ -361,6 +358,22 @@ export default class MainMenuScene extends Phaser.Scene {
   refreshCordovaTaps() {
     this._startingGame = false;
     this.bindMenuCordovaTaps();
+  }
+
+  ensureMenuForegroundInput() {
+    const sm = this.scene;
+    if (
+      sm.isActive('ShopScene') ||
+      sm.isActive('MainScene') ||
+      sm.isActive('GameOverScene')
+    ) {
+      return;
+    }
+    this._startingGame = false;
+    this._setMenuUiVisible(true);
+    if (this._useCordovaTaps) {
+      this.refreshCordovaTaps();
+    }
   }
 
   tapPlay() {
@@ -514,7 +527,7 @@ export default class MainMenuScene extends Phaser.Scene {
     if (this.button_play) {
       this.button_play.setTexture('button_play_image');
     }
-    this._setMenuUiVisible(true);
+    this._setMenuUiVisible(false);
 
     const scenes = this.scene;
     const beginPlay = () => {
@@ -522,9 +535,7 @@ export default class MainMenuScene extends Phaser.Scene {
       scenes.stop('MobileControls');
       scenes.stop('GameOverScene');
       scenes.stop('MainScene');
-      if (scenes.isPaused('MainMenuScene')) {
-        scenes.resume('MainMenuScene');
-      }
+      scenes.pause('MainMenuScene');
       scenes.start('MainScene');
     };
 
@@ -542,7 +553,7 @@ export default class MainMenuScene extends Phaser.Scene {
     if (this.scene.isSleeping('ShopScene')) {
       this.scene.wake('ShopScene');
       this.scene.bringToTop('ShopScene');
-      refreshCordovaInputAfterOverlay(this.game);
+      scheduleCordovaInputRecovery(this.game);
       return;
     }
 
@@ -550,7 +561,7 @@ export default class MainMenuScene extends Phaser.Scene {
       this.scene.launch('ShopScene');
     }
     this.scene.bringToTop('ShopScene');
-    refreshCordovaInputAfterOverlay(this.game);
+    scheduleCordovaInputRecovery(this.game);
   }
 
   /**

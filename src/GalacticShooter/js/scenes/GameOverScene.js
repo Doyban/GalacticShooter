@@ -5,6 +5,7 @@ import {
   bindCordovaSceneTaps,
   isCordovaTouchDevice,
   refreshCordovaInputAfterOverlay,
+  scheduleCordovaInputRecovery,
 } from '../cordovaInput';
 import { showDeathInterstitialAd } from '../adMobInterstitial';
 
@@ -309,8 +310,9 @@ export default class GameOverScene extends Phaser.Scene {
     scenes.stop('MobileControls');
     scenes.stop('MainScene');
     scenes.stop('GameOverScene');
+    scenes.resume('MainMenuScene');
     scenes.start('MainMenuScene');
-    refreshCordovaInputAfterOverlay(window.game);
+    scheduleCordovaInputRecovery(window.game);
   }
 
   onShare() {

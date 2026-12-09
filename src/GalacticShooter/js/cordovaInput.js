@@ -91,13 +91,37 @@ function regionHitTest(region, point, pad = 0) {
   );
 }
 
+function sceneCanReceiveCordovaTaps(scene) {
+  return !!(
+    scene &&
+    scene.sys &&
+    scene.sys.isActive() &&
+    !scene.sys.isPaused()
+  );
+}
+
+/** Topmost running scene (Phaser lists top-first in getScenes(true)). */
+export function foregroundScene(game) {
+  if (!game || !game.scene) {
+    return null;
+  }
+  const scenes = game.scene.getScenes(true);
+  for (let i = 0; i < scenes.length; i += 1) {
+    const scene = scenes[i];
+    if (sceneCanReceiveCordovaTaps(scene)) {
+      return scene;
+    }
+  }
+  return null;
+}
+
 function dispatchCordovaTap(scene, clientX, clientY) {
   const point = clientToGame(scene, clientX, clientY);
   if (!point) {
     return false;
   }
 
-  if (scene.sys && !scene.sys.isActive()) {
+  if (!sceneCanReceiveCordovaTaps(scene)) {
     return false;
   }
 
@@ -136,22 +160,9 @@ function ensureCordovaDocumentListeners() {
       (window.game && window.game.scene && window.game) ||
       (cordovaTapTargets[0] && cordovaTapTargets[0].scene && cordovaTapTargets[0].scene.game);
 
-    const activeScenes = game && game.scene ? game.scene.getScenes(true) : [];
-    for (let s = activeScenes.length - 1; s >= 0; s -= 1) {
-      if (dispatchCordovaTap(activeScenes[s], clientX, clientY)) {
-        return true;
-      }
-    }
-
-    const scenes = [...cordovaTapTargets].reverse().map((t) => t.scene);
-    const uniqueScenes = [...new Set(scenes)];
-    for (const scene of uniqueScenes) {
-      if (activeScenes.indexOf(scene) >= 0) {
-        continue;
-      }
-      if (dispatchCordovaTap(scene, clientX, clientY)) {
-        return true;
-      }
+    const top = foregroundScene(game);
+    if (top && dispatchCordovaTap(top, clientX, clientY)) {
+      return true;
     }
     return false;
   };
@@ -250,24 +261,38 @@ export function refreshCordovaInputAfterOverlay(game) {
     targetGame.loop.wake();
   }
 
-  const sceneManager = targetGame.scene;
-  if (!sceneManager) {
+  const top = foregroundScene(targetGame);
+  if (!top) {
     return;
   }
 
-  const activeScenes = sceneManager.getScenes(true);
-  activeScenes.forEach((scene) => {
-    if (!scene || !scene.sys) {
-      return;
-    }
-    if (scene.sys.isPaused()) {
-      scene.scene.resume();
-    }
-    if (isCordovaTouchDevice() && scene.input) {
-      scene.input.enabled = false;
-    }
-    if (typeof scene.refreshCordovaTaps === 'function') {
-      scene.refreshCordovaTaps();
+  if (isCordovaTouchDevice() && top.input) {
+    top.input.enabled = false;
+  }
+  if (typeof top.refreshCordovaTaps === 'function') {
+    top.refreshCordovaTaps();
+  }
+}
+
+export function scheduleCordovaInputRecovery(game, delays = [0, 120, 400, 900]) {
+  const targetGame = game || window.game;
+  delays.forEach((ms) => {
+    setTimeout(() => refreshCordovaInputAfterOverlay(targetGame), ms);
+  });
+}
+
+function installStoreOverlayRecovery(game) {
+  if (installStoreOverlayRecovery.installed || !window.cordova) {
+    return;
+  }
+  installStoreOverlayRecovery.installed = true;
+
+  const recover = () => scheduleCordovaInputRecovery(game || window.game);
+
+  document.addEventListener('resume', recover, false);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      recover();
     }
   });
 }
@@ -278,14 +303,13 @@ function installAdOverlayRecovery(game) {
   }
   installAdOverlayRecovery.installed = true;
 
-  const recover = () => refreshCordovaInputAfterOverlay(game || window.game);
+  const recover = () => scheduleCordovaInputRecovery(game || window.game);
 
   document.addEventListener('admob.interstitial.dismiss', recover);
   document.addEventListener('admob.ad.dismiss', recover);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
-      setTimeout(recover, 50);
-      setTimeout(recover, 400);
+      recover();
     }
   });
   window.addEventListener('pageshow', recover);
@@ -297,6 +321,7 @@ export function wireCordovaInputFix(game) {
   }
 
   installAdOverlayRecovery(game);
+  installStoreOverlayRecovery(game);
 
   const syncScaleBounds = () => {
     if (!game.scale) {
